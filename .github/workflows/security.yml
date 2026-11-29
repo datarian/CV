@@ -188,3 +188,10 @@ jobs:
 
           [ $FAIL -eq 0 ] && echo "Personal data check passed — no private files tracked."
           exit $FAIL
+
+      # Content scan: generic detectors only (CI has no PERSONAL_PROFILE.md).
+      - name: Privacy linter self-test
+        run: python3 -m unittest discover -s tests -p 'test_privacy_lint.py'
+
+      - name: Scan tracked files for personal data
+        run: python3 scripts/privacy_lint.py

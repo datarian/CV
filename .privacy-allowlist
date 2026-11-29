@@ -1,0 +1,3 @@
+# Public matches the privacy linter may ignore (regexes, one per line).
+# Never add private data here: this file is tracked.
+xdanaux@gmail\.com

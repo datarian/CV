@@ -92,7 +92,7 @@ For Swiss-specific terminology and regional conventions, see `docs/knowledge/swi
 The strategy brief must include an explicit target salary figure. This anchors the professional summary and any numeric claims in the experience section.
 
 - Derive from market analysis output (expected: salary band for the role/location).
-- State as a CHF annual gross figure or range (e.g., "140–160 kCHF gross").
+- State as a CHF annual gross figure or range (e.g., "XXX–YYY kCHF gross").
 - If the target is above median, the resume must substantiate it with outcome-based evidence; flag any gaps in the strategy brief so the content generator knows where to strengthen bullets.
 
 ---
