@@ -30,8 +30,8 @@ across Claude Code, Gemini CLI, Cursor, and Pi.
 - `skills/` - **Canonical home of the resume pipeline** (single source of truth, a real
   directory): the `swiss-tech-resume-builder` orchestrator plus `resume-*` sub-skills (profile
   coaching, market analysis, strategy, content generation, PDF render, content/design review)
-  and `swiss-tech-resume-setup`. The two review skills (`resume-content-review`,
-  `resume-design-review`) declare `context: fork` so they review with fresh eyes.
+  and `swiss-tech-resume-setup`. The review skills (`resume-content-review`,
+  `resume-design-review`, `resume-cover-letter-review`) declare `context: fork` so they review with fresh eyes.
 - `.agents/skills/` is a **symlink** to `skills/` (relative, `../skills`). Pi, Cursor, and
   Gemini CLI read it natively in a clone (Gemini: workspace-skills alias, folder must be
   trusted). Claude Code in a clone: `claude --plugin-dir .`. The installed packages read
@@ -58,7 +58,7 @@ across Claude Code, Gemini CLI, Cursor, and Pi.
   maintained via the `resume-profile-coach` skill. Template: `docs/PERSONAL_PROFILE.example.md`.
 - `docs/MISSING_INFORMATION.md` - Durable profile-gap ledger (private, gitignored), owned by
   the profile coach. Template: `docs/MISSING_INFORMATION.example.md`.
-- `docs/knowledge/` - Swiss-market standards (ATS, tone, bullets, grounding, conventions).
+- `docs/knowledge/` - Swiss-market standards (ATS, tone, bullets, grounding, conventions, cover letters).
 - `docs/style-guide/` - Design specifications (`pdf/`).
 - `resumes/templates/CV_template.tex` - Universal moderncv template for all role types.
 - `resumes/customized/{id}/` - Per-application working files (private, gitignored):
