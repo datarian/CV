@@ -6,10 +6,8 @@ This guide explains how to optimize resumes for Applicant Tracking Systems (ATS)
 
 **Applicant Tracking System**: Software that parses, stores, and ranks resumes based on keyword matching, formatting compatibility, and relevance scoring.
 
-**Swiss Market Reality:**
-- 80%+ of large Swiss companies use ATS (UBS, Credit Suisse, Roche, Novartis, Google Zurich)
-- Mid-sized companies (100-500 employees): ~60% use ATS
-- Startups/small companies: Often manual review, but ATS adoption growing
+Large employers and the application portals they use typically parse uploads with an ATS;
+small companies often review by hand. Optimize for both readers.
 
 ## ATS-Safe Formatting
 
@@ -21,10 +19,12 @@ This guide explains how to optimize resumes for Applicant Tracking Systems (ATS)
 - **Never**: Images, scanned documents, password-protected PDFs
 
 **Fonts:**
-- Arial (most reliable)
-- Calibri
-- Helvetica
-- Times New Roman
+- What parsers need is a real text layer, not a particular font family: a PDF exported
+  with embedded fonts parses; a scanned image does not (Adobe).
+- Font *handling* can still garble extraction: unusual character spacing (letter-spaced
+  headings), very large headings and icon glyphs can drop or merge characters (Workable,
+  Greenhouse). Keep information out of icons alone.
+- This repo's template (Roboto/Lato via fontspec) passes as long as the copy-paste test does.
 - Size: 10-12pt for body, 14-18pt for headers
 
 **Layout:**
@@ -58,8 +58,9 @@ Use standard, recognizable headers:
 - Fancy borders or lines
 
 **LaTeX-Specific Warnings:**
-- `moderncv` package: Use `fancy` style (best ATS compatibility)
-- Avoid: `casual`, `banking`, `classic` styles (can have parsing issues)
+- `moderncv` package: always use the `fancy` style. The reason is layout, not ATS: `casual`
+  breaks multi-page CVs with "Unbalanced output routine" errors (see AGENTS.md and
+  `docs/style-guide/pdf/MODERNCV_REFERENCE.md`).
 - Test: Always compile and verify PDF is text-selectable
 
 ## Keyword Optimization Strategy
@@ -142,23 +143,24 @@ optimization and caching strategies."
 ### Professional Summary Template
 
 ```
-[Job Title] with [X+] years experience in [core skill 1], [core skill 2],
-and [core skill 3]. Proven track record in [key achievement area] with
-expertise in [technology stack]. Fluent [languages]. [Unique value prop].
+[Job Title] with [X+] years [doing what] with [core skill 1], [core skill 2]
+and [core skill 3] for [domain]. [One evidenced outcome or scale figure].
+[Languages with CEFR level].
 ```
+Wording follows `tone_and_register.md`: evidence instead of self-ratings ("proven track
+record", "expertise in"), no buzzwords.
 
 **Example:**
 ```
-Senior Data Engineer with 7+ years building scalable data pipelines using
-Python, Spark, and Airflow on AWS. Proven track record in fintech and
-e-commerce, processing 50M+ daily transactions. Fluent German (C2) and
-English (native). Seeking ML Ops roles in Zurich.
+Senior Data Engineer with 7+ years building data pipelines (Python, Spark,
+Airflow on AWS) for fintech and e-commerce, processing 50M+ daily
+transactions. German (C2), English (native).
 ```
 
 ### Experience Entry Template
 
 ```
-**[Job Title]** | [Company Name] | [Location] | [MM/YYYY - MM/YYYY]
+**[Job Title]** | [Company Name] | [Location] | [MM.YYYY - MM.YYYY]
 
 - [Action verb] [keyword-rich description] resulting in [quantified outcome]
 - [Leadership/collaboration statement with team size and technologies]
@@ -166,13 +168,13 @@ English (native). Seeking ML Ops roles in Zurich.
 - [Business impact statement with metrics]
 ```
 
-**Example:**
+**Example** (illustrative figures; real ones come from the profile):
 ```
-**Senior ML Engineer** | Google Zurich | Zurich, Switzerland | 06/2020 - Present
+**Senior ML Engineer** | Google Zurich | Zurich, Switzerland | 06.2020 - Present
 
-- Architected and deployed PyTorch-based recommendation system serving 2M+
+- Built and deployed a PyTorch-based recommendation system serving 2M+
   users daily, improving CTR by 23% and generating CHF 15M additional revenue
-- Led cross-functional team of 5 engineers implementing MLOps best practices
+- Led a cross-functional team of 5 engineers setting up MLOps tooling
   (Kubeflow, MLflow, AWS SageMaker), reducing model deployment time by 65%
 - Developed NLP pipeline for multilingual content moderation (German, French,
   English) processing 500k+ documents daily with 94% accuracy
@@ -279,11 +281,11 @@ Include Swiss-specific locations:
 | Photo as image | Can't read text in images | Use dedicated photo section, not embedded |
 | Creative headers | ATS doesn't recognize "My Journey" | Use standard: "Professional Experience" |
 | Skills in table | Some ATS can't parse tables | Use bulleted list or simple text format |
-| Date format inconsistency | Confuses chronology parsing | Stick to MM/YYYY throughout |
+| Date format inconsistency | Confuses chronology parsing | Stick to MM.YYYY throughout |
 | Special characters | ★ ✓ → can break parsing | Use standard bullet points (• or -) |
 | Multiple columns | Reading order confused | Single column preferred, left-first for two-column |
 | Text in header/footer | Often ignored by ATS | Move critical info to body |
-| Non-standard fonts | Rendering issues | Arial, Calibri, Helvetica only |
+| No text layer / garbled extraction | Scans and letter-spaced or icon-only text don't parse | Embedded fonts, normal spacing; run the copy-paste test |
 
 ## Advanced ATS Strategies
 
@@ -308,11 +310,6 @@ Include variations of the same concept:
 
 ### Hard Skills vs Soft Skills Balance
 ```
-ATS scoring typically:
-- Hard skills: 60-70% weight (technical keywords)
-- Soft skills: 20-30% weight (leadership, communication)
-- Context/achievements: 10-20% weight
-
 Strategy:
 - Lead with hard skills in summary and skills section
 - Weave soft skills into experience descriptions
@@ -356,13 +353,13 @@ Before submitting, verify:
 - [ ] Skills section includes exact matches from posting
 - [ ] No tables used for critical content
 - [ ] Single or left-prioritized two-column layout
-- [ ] Standard fonts only (Arial, Calibri, Helvetica)
+- [ ] Text extracts cleanly (embedded fonts, no letter-spaced or icon-only information)
 - [ ] Acronyms spelled out on first use
-- [ ] Dates in consistent MM/YYYY format
+- [ ] Dates in consistent MM.YYYY format
 - [ ] Work authorization clearly stated (if applicable)
 - [ ] Language proficiency uses CEFR levels
 - [ ] No headers/footers with critical info
-- [ ] All achievements quantified with metrics
+- [ ] Achievements quantified where a real figure exists (`tone_and_register.md` rule 5)
 - [ ] Professional photo in dedicated section (not embedded)
 
 ## When ATS Doesn't Matter
@@ -382,3 +379,11 @@ Even when bypassing ATS, maintain optimization:
 ---
 
 **Remember**: The goal is dual optimization—passing ATS screening while remaining compelling for human readers. The best resumes achieve both through clear structure, strategic keyword use, and quantified achievements.
+
+## Sources
+
+On how parsers read PDFs (checked 2026-11-29). Several are vendor sources with a commercial
+interest; none isolates font family from text-layer quality in a controlled test:
+- Adobe, résumé formatting mistakes: https://www.adobe.com/acrobat/resources/resume-formatting-mistakes.html
+- Workable, how an ATS reads a resume: https://resources.workable.com/blog/how-ATS-reads-resumes/
+- Same text through 4 parsers in 36 layouts: https://dev.to/resumap/we-ran-the-same-resume-through-4-real-ats-parsers-in-36-layouts-same-text-different-parses-3mfc

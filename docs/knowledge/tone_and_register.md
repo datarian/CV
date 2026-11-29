@@ -5,7 +5,7 @@ how claims are phrased, which verbs are used, and how confidence is expressed. E
 that shapes wording cites this file rather than restating the rules, so they cannot drift:
 
 - `resume-content-generation` — writes to this register.
-- `resume-content-review` / `swiss-tech-resume-reviewer` — flags violations (Cultural Fit / hyperbole).
+- `resume-content-review` — flags violations (Cultural Fit / hyperbole).
 - `docs/style-guide/DESIGN_SYSTEM.md` §7 and `docs/style-guide/pdf/CV_STYLE_GUIDE.md` §10.1 —
   defer to this file for writing voice; they keep only visual/format concerns.
 
