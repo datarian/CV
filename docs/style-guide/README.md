@@ -1,5 +1,5 @@
 # CV Design System Documentation
-## Complete Style Guide Package for Florian Hochstrasser's Resume System
+## Complete Style Guide Package for the Resume System
 
 **Version:** 2.0
 **Last Updated:** 2025-11-13
@@ -264,7 +264,7 @@ docs/style-guide/
 | Quick lookups | [pdf/VISUAL_DESIGN_REFERENCE.md](pdf/VISUAL_DESIGN_REFERENCE.md) |
 | Troubleshooting | Section 12 of respective style guides |
 
-**Contact:** firstname.lastname@example.com
+**Contact:** open an issue at github.com/datarian/CV
 
 ---
 
