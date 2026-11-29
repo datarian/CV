@@ -52,17 +52,17 @@
 % PERSONAL DATA
 % ===============================
 
-\firstname{\textcolor{color2}{Florian}}
-\familyname{\textcolor{color2}{Hochstrasser}}
+\firstname{\textcolor{color2}{Firstname}}
+\familyname{\textcolor{color2}{Lastname}}
 \title{Job Title Goes Here}
-\address{Breisacherstrasse 73}{4057 Basel}
-\phone[mobile]{+41~(0)79~355~34~85}
-\email{fl.ho@proton.me}
-\social[linkedin][linkedin.com/in/flho]{linkedin.com/in/flho}
-\social[github][github.com/datarian]{github.com/datarian}
-\extrainfo{Born: 23.07.1981 \\ Nationality: Swiss Citizen}
+\address{Musterstrasse 1}{8000 Zürich}
+\phone[mobile]{+41~79~000~00~00}
+\email{firstname.lastname@example.com}
+\social[linkedin][linkedin.com/in/username]{linkedin.com/in/username}
+\social[github][github.com/username]{github.com/username}
+\extrainfo{Born: DD.MM.YYYY \\ Nationality: Swiss Citizen}
 
-\photo[64pt][0.4pt]{/Users/flo/Development/CV/resources/CV_Portrait_black.jpg}
+\photo[64pt][0.4pt]{photo.jpg}
 
 %----------------------------------------------------------------------------------
 %            CONTENT
@@ -85,22 +85,25 @@
 
 ## Professional Summary Section
 
-### Standard ML Engineer Summary
+All names and figures below are illustrative placeholders. Real content comes from
+`docs/PERSONAL_PROFILE.md`; wording follows `docs/knowledge/tone_and_register.md`.
+
+### ML Engineer Summary
 ```latex
 \section{Professional Summary}
-\cvitem{}{\textit{Senior ML Engineer with 5+ years building production AI systems, specializing in LLM integration and testing non-deterministic systems. Currently productionizing Google Gemini for document intelligence at Yokoy (3M+ documents monthly, 99.99\% uptime). Expert in context-aware AI applications on Kubernetes infrastructure with cross-functional leadership experience.}}
+\cvitem{}{\textit{ML Engineer with 6+ years building and operating production ML systems: LLM-based document extraction on Kubernetes (GCP), measured against a reviewed reference dataset. German (native), English (C1).}}
 ```
 
-### MLOps Specialist Summary
+### MLOps Summary
 ```latex
 \section{Professional Summary}
-\cvitem{}{\textit{Senior MLOps Engineer with 5+ years architecting production ML infrastructure at scale. Expert in Kubernetes-native ML platforms, managing 34-model systems processing 2M+ daily predictions with 99.99\% uptime. Proven track record of infrastructure optimization, cost reduction (40\%), and enabling exponential business growth through technical leadership.}}
+\cvitem{}{\textit{MLOps Engineer with 6+ years running ML platforms in production: model serving, CI/CD and monitoring on Kubernetes at 99.9\% availability.}}
 ```
 
 ### Engineering Manager Summary
 ```latex
 \section{Professional Summary}
-\cvitem{}{\textit{Technical leader with 5+ years building and scaling production ML systems. Currently leading cross-functional 6-person team at Yokoy, managing infrastructure serving 500+ enterprise customers. Expert in balancing technical excellence with team development, demonstrated through successful migrations, mentoring engineers, and maintaining 99.99\% system uptime.}}
+\cvitem{}{\textit{Engineering lead with 8+ years in data and ML; led a team of 5 engineers through a platform migration while keeping production availability at 99.9\%.}}
 ```
 
 ---
@@ -111,81 +114,71 @@
 ```latex
 \section{Technical Skills}
 
-\cvitem{LLM \& GenAI}{Google Gemini (1+ year production) \textbullet{} Prompt engineering (few-shot learning, chain-of-thought) \textbullet{} Validation frameworks \textbullet{} Multi-model integration \textbullet{} ML flow governance}
+\cvitem{ML \& LLM}{PyTorch \textbullet{} scikit-learn \textbullet{} LLM APIs (Gemini, OpenAI) \textbullet{} Evaluation on reference datasets}
 
-\cvitem{Backend \& APIs}{Python/FastAPI (3+ years) \textbullet{} TypeScript/PHP (expanding expertise) \textbullet{} Java/Spring (2 years) \textbullet{} PostgreSQL (7+ years) \textbullet{} MongoDB, Firestore \textbullet{} REST/GraphQL APIs}
+\cvitem{Backend \& APIs}{Python (FastAPI) \textbullet{} PostgreSQL \textbullet{} MongoDB \textbullet{} REST APIs}
 
-\cvitem{MLOps \& Cloud}{Kubernetes (3+ years) \textbullet{} Docker, Ray Serve \textbullet{} GitHub Actions \textbullet{} GCP, Azure, AWS \textbullet{} Splunk monitoring \textbullet{} Automated testing}
+\cvitem{MLOps \& Cloud}{Kubernetes \textbullet{} Docker \textbullet{} GitHub Actions \textbullet{} GCP, AWS \textbullet{} Datadog}
 
-\cvitem{Leadership}{Technical mentoring \textbullet{} Cross-team coordination \textbullet{} Microservices architecture \textbullet{} Integration testing \textbullet{} Automated QA}
+\cvitem{Leadership}{Mentoring \textbullet{} Code review \textbullet{} Onboarding}
 ```
 
 ### Infrastructure-Focused Skills
 ```latex
 \section{Technical Skills}
 
-\cvitem{MLOps Platform}{Kubernetes (3+ years) \textbullet{} Docker \textbullet{} Ray Serve \textbullet{} MLflow \textbullet{} Airflow orchestration \textbullet{} GitOps workflows}
+\cvitem{MLOps Platform}{Kubernetes \textbullet{} Docker \textbullet{} MLflow \textbullet{} Apache Airflow}
 
-\cvitem{Cloud Infrastructure}{GCP (primary) \textbullet{} Azure \textbullet{} AWS \textbullet{} CloudRun \textbullet{} Pub/Sub \textbullet{} Auto-scaling configurations}
+\cvitem{Cloud Infrastructure}{GCP \textbullet{} AWS \textbullet{} Pub/Sub \textbullet{} Terraform}
 
-\cvitem{Backend Development}{Python/FastAPI (3+ years) \textbullet{} Java/Spring (2 years) \textbullet{} PostgreSQL (7+ years) \textbullet{} TimescaleDB \textbullet{} MongoDB \textbullet{} ElasticSearch}
+\cvitem{Backend Development}{Python (FastAPI) \textbullet{} PostgreSQL \textbullet{} TimescaleDB}
 
-\cvitem{DevOps \& Monitoring}{GitHub Actions CI/CD \textbullet{} Splunk monitoring \textbullet{} Automated testing frameworks \textbullet{} Infrastructure as Code}
+\cvitem{DevOps \& Monitoring}{GitHub Actions \textbullet{} Datadog \textbullet{} Sentry}
 ```
 
 ---
 
 ## Professional Experience Entries
 
-### Current Role (Yokoy - Detailed)
+### Current Role (Detailed)
 ```latex
-\cventry{since 05/2021}{Senior ML Engineer - LLM \& AI Infrastructure}{Yokoy AG}{Zurich}{}{%
-Leading ML infrastructure and AI architecture for spend management platform (500+ enterprise customers, 3M+ documents monthly). Technical leadership across 6-person cross-functional team.
+\cventry{since 01.2022}{Senior ML Engineer}{Company A AG}{Zürich}{}{%
+One line of context: what the company does and the team you work in.
 \begin{itemize}
-\item Productionized Google Gemini LLM for document intelligence with 99.99\% uptime, developing prompt engineering frameworks using few-shot learning and chain-of-thought reasoning for receipt/invoice extraction
-\item Built automated validation pipelines for non-deterministic LLM outputs with scenario-based testing
-\item Implemented scalable orchestration system integrating 24-model ensemble with custom frameworks on Kubernetes for distributed processing
-\item Architected async ML pipeline using Ray Serve and GCP Pub/Sub, processing 100K+ daily requests with sub-5000ms latency; built FastAPI REST APIs integrating Firestore, MongoDB, ElasticSearch
-\item Migrated from monolithic CloudRun to Kubernetes microservices, reducing deployment time 80\% while mentoring engineers on ML best practices
+\item Built and operate the document-extraction service (GCP, Kubernetes) for 500'000+ documents per month at 99.9\% availability
+\item Set up the evaluation on a reviewed reference dataset of 5'000 documents; model releases are decided on it
+\item Migrated model serving from Cloud Run to Kubernetes, cutting deployment time from 40 to 8 minutes
 \end{itemize}}
 ```
 
-### Current Role (Yokoy - Condensed)
+### Current Role (Condensed)
 ```latex
-\cventry{since 05/2021}{Senior ML Engineer}{Yokoy AG}{Zurich}{}{%
-Leading ML infrastructure for spend management platform (500+ enterprise customers, 3M+ monthly documents).
+\cventry{since 01.2022}{Senior ML Engineer}{Company A AG}{Zürich}{}{%
 \begin{itemize}
-\item Productionized Google Gemini LLM with 99.99\% uptime for document intelligence
-\item Built Kubernetes-native ML platform integrating 24-model ensemble
-\item Architected async pipeline processing 100K+ daily requests (sub-5000ms latency)
-\item Reduced deployment time 80\% through CloudRun to Kubernetes migration
+\item Built and operate the document-extraction service for 500'000+ documents per month at 99.9\% availability
+\item Set up the evaluation on a reviewed reference dataset of 5'000 documents
 \end{itemize}}
 ```
 
-### Previous Role (tiko Energy)
+### Previous Role
 ```latex
-\cventry{09/2019 -- 04/2021}{Senior Data Scientist \& Team Lead}{tiko Energy Solutions AG}{Zurich}{}{%
-Led 3-person data science team building ML solutions for Virtual Power Plant managing 10,000+ IoT devices. Team Lead from 11/2020.
+\cventry{09.2018 -- 12.2021}{Data Scientist}{Company B AG}{Bern}{}{%
 \begin{itemize}
-\item Built ML infrastructure on Kubernetes with Airflow orchestration for TB-scale time series data, achieving 99.9\% system availability
-\item Implemented TimescaleDB for time-series optimization, reducing query latency 60\% for real-time energy trading
+\item Built the ETL pipelines (Apache Airflow) for sensor data from 2'000+ devices
+\item Developed forecasting models (scikit-learn), improving forecast accuracy by 12\%
 \end{itemize}}
 ```
 
-### Earlier Role (HSR Rapperswil)
+### Earlier Role
 ```latex
-\cventry{02/2015 -- 05/2017}{Software Engineer \& Project Lead}{HSR Rapperswil}{University of Applied Sciences}{}{%
-Full-stack development and project leadership for interdisciplinary research software in collaboration with NTU Singapore.
-\begin{itemize}
-\item Built simulation software using Java (Spring, Hibernate), PostgreSQL, Angular with REST APIs for biocide leaching modeling
-\item Led cross-disciplinary team; implemented Docker-based deployment and Git workflows
-\end{itemize}}
+\cventry{02.2015 -- 08.2018}{Research Associate}{University of Applied Sciences X}{Winterthur}{}{%
+Simulation software for an interdisciplinary research project (Java, R, PostgreSQL).}
 ```
 
 ### Early Career Role
 ```latex
-\cventry{08/2001 -- 08/2004}{Systems Administrator}{Swisslog AG}{Aarau}{}{%
-Network infrastructure, Linux/Windows server administration, PHP web development}
+\cventry{08.2010 -- 12.2014}{Software Engineer}{Company C AG}{Basel}{}{%
+Linux server operations and PHP web development}
 ```
 
 ---
@@ -194,19 +187,19 @@ Network infrastructure, Linux/Windows server administration, PHP web development
 
 ### Master's Degree
 ```latex
-\cventry{09/2017 -- 06/2019}{Master of Science in Statistics}{Université de Neuchâtel}{Grade: 5.5/6}{}{%
-Computational statistics, probabilistic algorithms, Bayesian methods}
+\cventry{09.2016 -- 06.2018}{Master of Science in Data Science}{University of Example}{Grade: 5.3/6}{}{%
+Time series analysis, Bayesian statistics. Master thesis (grade 5.5/6): demand forecasting}
 ```
 
 ### Bachelor's Degree
 ```latex
-\cventry{09/2011 -- 02/2015}{Bachelor in Renewables and Environmental Technology}{HSR Rapperswil}{Grade: 6/6, with distinction}{}{%
-International collaboration: Nanyang Technological University, Singapore}
+\cventry{09.2011 -- 02.2015}{Bachelor of Science in Computer Science}{University of Applied Sciences X}{Grade: 5.2/6}{}{%
+Thesis: anomaly detection in sensor data}
 ```
 
 ### Apprenticeship
 ```latex
-\cventry{08/2001 -- 08/2004}{Computer Science Apprenticeship}{Swiss Federal Diploma}{}{}{}
+\cventry{08.2006 -- 07.2010}{Informatiker EFZ}{Company C AG}{Basel}{}{}
 ```
 
 ---
@@ -217,15 +210,14 @@ International collaboration: Nanyang Technological University, Singapore}
 ```latex
 \section{Languages}
 \cvitemwithcomment{German}{Native}{}
-\cvitemwithcomment{English}{Fluent (C1/C2)}{}
-\cvitemwithcomment{French}{Good (B2)}{}
-\cvitemwithcomment{Spanish}{Intermediate (B1)}{}
+\cvitemwithcomment{English}{Fluent (C1)}{}
+\cvitemwithcomment{French}{Intermediate (B1)}{}
 ```
 
 ### Condensed Version
 ```latex
 \section{Languages}
-\cvitem{}{German (Native) \textbullet{} English (C1/C2) \textbullet{} French (B2) \textbullet{} Spanish (B1)}
+\cvitem{}{German (Native) \textbullet{} English (C1) \textbullet{} French (B1)}
 ```
 
 ---
@@ -235,25 +227,25 @@ International collaboration: Nanyang Technological University, Singapore}
 ### Open Source Projects
 ```latex
 \section{Open Source Projects}
-\cvitem{}{Contributions to scikit-learn ML community \textbullet{} 3D printing firmware (testing/bugfixing) \textbullet{} Active in ML/AI open source ecosystem}
+\cvitem{}{Contributor to [project] (bug fixes, documentation) \textbullet{} Maintainer of [tool]}
 ```
 
 ### Technical Hobbies
 ```latex
 \section{Technical Hobbies}
-\cvitem{}{Arduino wearables \textbullet{} Dendrochronology data visualization \textbullet{} CAD modeling \textbullet{} Hardware prototyping}
+\cvitem{}{Electronics prototyping \textbullet{} Data visualization side projects}
 ```
 
 ### Sports & Wellness
 ```latex
 \section{Sports \& Wellness}
-\cvitem{}{Yoga practitioner \textbullet{} Outdoor activities with companion dog \textbullet{} Aspiring ocean sailor}
+\cvitem{}{Hiking \textbullet{} Sailing}
 ```
 
 ### Personal Attributes
 ```latex
 \section{Personal}
-\cvitem{}{Open minded \textbullet{} Strong analytical skills \textbullet{} Connected thinking \textbullet{} High quality awareness \textbullet{} Enjoying interdisciplinary exchange \textbullet{} Enabler of positive work environment}
+\cvitem{}{[Two or three attributes the work references (Arbeitszeugnisse) actually state]}
 ```
 
 ---
@@ -317,51 +309,48 @@ Skill 1 \textbullet{} Skill 2 \textbullet{} Skill 3
 
 ### Current Position
 ```latex
-since 05/2021
+since 01.2022
 ```
 
 ### Date Range
 ```latex
-09/2019 -- 04/2021
+09.2018 -- 12.2021
 ```
 
-### Same Year Range
+### Multi-Year Range
 ```latex
-02/2015 -- 05/2017
-```
-
-### Full Date Range
-```latex
-08/2001 -- 08/2004
+02.2015 -- 08.2018
 ```
 
 ---
 
 ## Bullet Point Best Practices
 
+Illustrative figures; take real ones from the profile.
+
 ### Achievement with Metrics
 ```latex
-\item Productionized Google Gemini LLM for document intelligence with 99.99\% uptime, developing prompt engineering frameworks using few-shot learning and chain-of-thought reasoning for receipt/invoice extraction
+\item Built and operate the document-extraction service for 500'000+ documents per month at 99.9\% availability
 ```
 
 ### Scale and Impact
 ```latex
-\item Architected async ML pipeline using Ray Serve and GCP Pub/Sub, processing 100K+ daily requests with sub-5000ms latency
+\item Built an asynchronous processing pipeline (GCP Pub/Sub) for 100'000+ requests per day
 ```
 
 ### Leadership and Mentoring
 ```latex
-\item Migrated from monolithic CloudRun to Kubernetes microservices, reducing deployment time 80\% while mentoring engineers on ML best practices
+\item Led the migration from Cloud Run to Kubernetes with two engineers, cutting deployment time from 40 to 8 minutes
 ```
 
 ### Infrastructure Optimization
 ```latex
-\item Built ML infrastructure on Kubernetes with Airflow orchestration for TB-scale time series data, achieving 99.9\% system availability
+\item Built the ETL pipelines (Apache Airflow) for TB-scale time-series data
 ```
 
 ### Technical Implementation
 ```latex
-\item Implemented scalable orchestration system integrating 24-model ensemble with custom frameworks on Kubernetes for distributed processing
+\item Moved model releases onto an evaluation against a reviewed reference dataset of 5'000 documents
 ```
 
 ---
@@ -370,8 +359,8 @@ since 05/2021
 
 ### Name with Custom Color
 ```latex
-\firstname{\textcolor{color2}{Florian}}
-\familyname{\textcolor{color2}{Hochstrasser}}
+\firstname{\textcolor{color2}{Firstname}}
+\familyname{\textcolor{color2}{Lastname}}
 ```
 
 ### Inline Color Change
@@ -386,7 +375,7 @@ since 05/2021
 
 ### Standard Photo
 ```latex
-\photo[64pt][0.4pt]{/Users/flo/Development/CV/resources/CV_Portrait_black.jpg}
+\photo[64pt][0.4pt]{photo.jpg}
 ```
 
 ### Different Photo Sizes
@@ -425,7 +414,7 @@ since 05/2021
 
 ### Birthday
 ```latex
-\extrainfo{\faBirthdayCake \enspace 23.07.1981 \\ \faGlobeEurope \enspace Swiss}
+\extrainfo{\faBirthdayCake \enspace DD.MM.YYYY \\ \faGlobeEurope \enspace Swiss}
 ```
 
 ### Custom Icon Usage
@@ -502,10 +491,10 @@ latexmk -xelatex -pvc CV_filename.tex
 ### Fix Photo Not Showing
 ```latex
 % Use absolute path
-\photo[64pt][0.4pt]{/Users/flo/Development/CV/resources/CV_Portrait_black.jpg}
+\photo[64pt][0.4pt]{photo.jpg}
 
 % Or ensure relative path is correct from compilation directory
-\photo[64pt][0.4pt]{../resources/CV_Portrait_black.jpg}
+\photo[64pt][0.4pt]{../resources/photo.jpg}
 ```
 
 ### Fix Compilation Error
@@ -548,8 +537,8 @@ latexmk -xelatex -pvc CV_filename.tex
 
 1. **Copy base template:**
    ```bash
-   cp /Users/flo/Development/CV/resumes/templates/CV_ml_engineer_template.tex \
-      /Users/flo/Development/CV/resumes/customized/YYYY_MM_DD_company_role.tex
+   cp resumes/templates/CV_template.tex \
+      resumes/customized/YYYY_MM_DD_company_role/YYYY_MM_DD_company_role.tex
    ```
 
 2. **Update header comment:**
@@ -581,7 +570,7 @@ latexmk -xelatex -pvc CV_filename.tex
 
 7. **Compile and review:**
    ```bash
-   cd /Users/flo/Development/CV/resumes/customized/
+   cd resumes/customized/YYYY_MM_DD_company_role/
    xelatex YYYY_MM_DD_company_role.tex
    ```
 

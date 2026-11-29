@@ -1,5 +1,5 @@
 # Design System - Shared Definitions
-## Cross-Format Brand Standards for Florian Hochstrasser's Resume System
+## Cross-Format Brand Standards for the Resume System
 
 **Document Version:** 1.0
 **Date:** 2025-11-13
