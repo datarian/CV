@@ -5,7 +5,7 @@ they are selected. Everything that touches bullet count cites this file rather t
 restating the numbers, so they cannot drift:
 
 - `resume-content-generation` — writes bullets to this budget.
-- `resume-content-review` / `swiss-tech-resume-reviewer` — grades against it (Format & Presentation).
+- `resume-content-review` — grades against it (Format & Presentation).
 - `resume-design-review` / the PDF style guides (`docs/style-guide/pdf/CV_STYLE_GUIDE.md`,
   `VISUAL_DESIGN_REFERENCE.md`) — defer to it for counts; they keep only visual concerns.
 

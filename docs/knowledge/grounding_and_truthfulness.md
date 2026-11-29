@@ -5,8 +5,7 @@ pipeline reference this file rather than restating it, the same DRY discipline u
 for other shared standards:
 
 - **Generator** (`resume-content-generation`) enforces it at write time.
-- **Reviewer** (`resume-content-review` skill / `swiss-tech-resume-reviewer` agent)
-  verifies it at review time.
+- **Reviewer** (`resume-content-review`) verifies it at review time.
 
 ## The Rule (Non-Negotiable)
 
@@ -14,8 +13,12 @@ Every **metric, named technology, scope figure, job title, date, and outcome** t
 appears in `resume_content.md` MUST be traceable to a specific statement in
 `docs/PERSONAL_PROFILE.md`.
 
-- **Never invent, inflate, or approximate numbers.** "~1M requests", "around 40%", or
-  a plausible-but-unsourced "99.9% uptime" are all violations.
+- **Never invent, inflate, or approximate beyond the profile.** A hedged figure is fine
+  when the profile itself is hedged (profile "~40%" → «rund 40 %»). Hedging or rounding a
+  figure the profile does not support — "~1M requests" with no such number, "37%" →
+  "~40%", or a plausible-but-unsourced "99.9% uptime" — is a violation.
+- **Label what a number measures.** A thesis grade is not the degree grade, a peak is not
+  an average. When the profile names the measure, the resume names the same one.
 - **Never introduce** a technology, employer, team size, or responsibility the profile
   does not support.
 - When the profile lacks a number or detail that would strengthen a bullet, **surface
