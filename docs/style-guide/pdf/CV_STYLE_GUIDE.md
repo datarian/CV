@@ -1,16 +1,16 @@
-# CV Style Guide - Florian Hochstrasser
+# CV Style Guide
 ## Comprehensive Design Specification for LaTeX CV Documents
 
 **Document Version:** 1.0  
 **Date:** 2025-10-16  
-**Based on:** CV-Florian-Hochstrasser.pdf  
+**Based on:** CVs rendered from `resumes/templates/CV_template.tex`  
 **LaTeX Class:** moderncv with fancy style
 
 ---
 
 ## Executive Summary
 
-This style guide documents the visual design system used in Florian Hochstrasser's CV documents. The design emphasizes **clean modernism**, **professional readability**, and **Swiss design principles** with a distinctive light blue accent color.
+This style guide documents the visual design system used in this repository's CV documents. The design emphasizes **clean modernism**, **professional readability**, and **Swiss design principles** with a distinctive light blue accent color.
 
 **Key Design Philosophy:**
 - **Minimalist Layout:** Ample white space, clear hierarchy
@@ -160,7 +160,7 @@ color2 (Dark Grey):    RGB(77, 77, 77)    | #4D4D4D
 - Size: ~24pt bold
 - Color: Dark Grey (#4D4D4D)
 - Format: First name + Family name
-- LaTeX: `\firstname{Florian}` + `\familyname{Hochstrasser}`
+- LaTeX: `\firstname{Firstname}` + `\familyname{Lastname}`
 
 **Job Title:**
 - Size: ~14pt regular
@@ -250,7 +250,7 @@ color2 (Dark Grey):    RGB(77, 77, 77)    | #4D4D4D
 **LaTeX Example:**
 ```latex
 \section{Technical Skills}
-\cvitem{LLM \& GenAI}{Google Gemini (1+ year production) \textbullet{} 
+\cvitem{LLM \& GenAI}{LLM APIs (Gemini, OpenAI) \textbullet{} 
 Prompt engineering (few-shot learning, chain-of-thought) \textbullet{} 
 Validation frameworks}
 ```
@@ -297,7 +297,7 @@ description paragraph
 **Example:**
 ```latex
 \cventry{09.2017 -- 06.2019}{Master of Science in Statistics}
-{Université de Neuchâtel}{Grade: 5.5/6}{}{
+{University of Example}{Grade: 5.3/6}{}{
 Computational statistics, probabilistic algorithms, Bayesian methods}
 ```
 
@@ -430,14 +430,14 @@ Computational statistics, probabilistic algorithms, Bayesian methods}
 ### 9.5 Personal Data Configuration
 
 ```latex
-\firstname{\textcolor{color2}{Florian}}
-\familyname{\textcolor{color2}{Hochstrasser}}
+\firstname{\textcolor{color2}{Firstname}}
+\familyname{\textcolor{color2}{Lastname}}
 \title{Senior ML Engineer - LLM Specialist}
 \address{Musterstrasse 1}{8000 Zürich}
 \phone[mobile]{+41~79~000~00~00}
 \email{firstname.lastname@example.com}
 \social[linkedin][linkedin.com/in/username]{linkedin.com/in/username}
-\social[github][github.com/datarian]{github.com/datarian}
+\social[github][github.com/username]{github.com/username}
 \extrainfo{Born: DD.MM.YYYY \\ Nationality: Swiss Citizen}
 \photo[64pt][0.4pt]{path/to/photo.jpg}
 ```
@@ -720,14 +720,14 @@ YYYY_MM_DD_company_role.pdf
 
 \renewcommand*{\sectionfont}{\fontsize{11}{13}\bfseries\upshape}
 
-\firstname{\textcolor{color2}{Florian}}
-\familyname{\textcolor{color2}{Hochstrasser}}
+\firstname{\textcolor{color2}{Firstname}}
+\familyname{\textcolor{color2}{Lastname}}
 \title{Job Title Here}
 \address{Musterstrasse 1}{8000 Zürich}
 \phone[mobile]{+41~79~000~00~00}
 \email{firstname.lastname@example.com}
 \social[linkedin][linkedin.com/in/username]{linkedin.com/in/username}
-\social[github][github.com/datarian]{github.com/datarian}
+\social[github][github.com/username]{github.com/username}
 \extrainfo{Born: DD.MM.YYYY \\ Nationality: Swiss Citizen}
 \photo[64pt][0.4pt]{path/to/photo.jpg}
 
@@ -807,4 +807,4 @@ Description and achievements
 
 **End of Style Guide**
 
-For questions or suggestions, contact: firstname.lastname@example.com
+For questions or suggestions, open an issue at github.com/datarian/CV.

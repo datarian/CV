@@ -1,7 +1,7 @@
 # Visual Design Quick Reference
 ## One-Page Cheat Sheet for CV Design
 
-**Document:** Florian Hochstrasser CV Design System  
+**Document:** CV Design System  
 **Version:** 1.0 | Date: 2025-10-16
 
 ---
@@ -27,7 +27,7 @@
 
 | Element | Size | Weight | Color | Example |
 |---------|------|--------|-------|---------|
-| Name | 24pt | Bold | Dark Grey | Florian Hochstrasser |
+| Name | 24pt | Bold | Dark Grey | Firstname Lastname |
 | Job Title | 14pt | Regular | Black | Senior ML Engineer |
 | Section Header | 11pt | Bold | Light Blue | Professional Experience |
 | Job Title (Entry) | 11pt | Bold | Black | Senior ML Engineer |
