@@ -105,7 +105,7 @@ Per CV_STYLE_GUIDE.md Section 15:
 
 - Document reads as formal and precise — no decorative flourishes inappropriate for Swiss professional culture
 - Contact details (phone, address, permit status) positioned prominently in the header
-- Date format consistent (DD.MM.YYYY or written month preferred)
+- Date format consistent: MM.YYYY for periods, DD.MM.YYYY for the date of birth (`docs/knowledge/swiss_market_conventions.md`)
 
 ---
 

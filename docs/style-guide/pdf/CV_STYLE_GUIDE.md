@@ -274,7 +274,7 @@ description paragraph
 ```
 
 **Content Guidelines:**
-- **Dates:** Right-aligned in left column (e.g., "since 05/2021", "09/2019 -- 04/2021")
+- **Dates:** Right-aligned in left column (e.g., "since 05.2021", "09.2019 -- 04.2021")
 - **Job Title:** Bold, first line of entry
 - **Company:** Regular weight, same line as title
 - **Location:** After company
@@ -296,7 +296,7 @@ description paragraph
 
 **Example:**
 ```latex
-\cventry{09/2017 -- 06/2019}{Master of Science in Statistics}
+\cventry{09.2017 -- 06.2019}{Master of Science in Statistics}
 {Université de Neuchâtel}{Grade: 5.5/6}{}{
 Computational statistics, probabilistic algorithms, Bayesian methods}
 ```
@@ -634,7 +634,7 @@ Java/Spring (2 years)
 - **Photo:** Professional, friendly, high-quality
 - **Languages:** Include proficiency levels (CEFR: A1-C2)
 - **Education:** Include grades (Swiss 6-point scale or equivalent)
-- **Dates:** Swiss format (DD.MM.YYYY or MM/YYYY)
+- **Dates:** MM.YYYY for periods, DD.MM.YYYY for the date of birth (see `docs/knowledge/swiss_market_conventions.md`)
 - **Length:** 2-3 pages acceptable (not limited to 1 page)
 
 ### 14.3 Professional Norms
