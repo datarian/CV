@@ -134,5 +134,6 @@ When the resume is finalized (step 9), always produce a paired strategy document
 | Content review (gate) | `resume-content-review` (isolated, `context: fork`) |
 | PDF render | `resume-render-pdf` (isolated) |
 | Design review (QA) | `resume-design-review` (isolated, `context: fork`) |
+| Cover-letter review (standalone; not yet a pipeline step) | `resume-cover-letter-review` (isolated, `context: fork`) |
 
 **Bundled assets** (kept here, referenced above): `scripts/init_application.py`, `assets/application_strategy_template.md`, `references/personal_profile_schema.md`.

@@ -142,6 +142,7 @@ You talk to the resume builder in plain language; behind the scenes it runs a re
 | **PDF render** | Produces a polished moderncv PDF |
 | **Design review** | A forked review skill checks layout and typography against the style guide |
 | **Strategy doc** | Generates a paired application strategy: cover-letter angle, salary negotiation, interview prep |
+| **Cover-letter review** | An editor-in-chief skill checks a letter with fresh eyes: one clear argument, every fact and motive grounded, consistent with the CV, Swiss tone. Run it on demand for now |
 
 Two things make the output trustworthy:
 
