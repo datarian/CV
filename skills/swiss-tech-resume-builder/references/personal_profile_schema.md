@@ -367,7 +367,7 @@ Choose professionally relevant or team-oriented activities that show culture fit
 - Title: Principal ML Engineer
 - Company: Company Name
 - Relationship: Direct manager for 3 years (2020-2023)
-- Email: reference1@company.com
+- Email: reference1@example.org
 - Phone: +41 XX XXX XX XX
 
 **Reference 2**:
@@ -375,14 +375,14 @@ Choose professionally relevant or team-oriented activities that show culture fit
 - Title: VP of Engineering
 - Company: Company Name
 - Relationship: Skip-level manager / Executive sponsor
-- Email: reference2@company.com
+- Email: reference2@example.org
 
 **Reference 3**:
 - Name: Prof. FirstName LastName
 - Title: Professor of Computer Science
 - Institution: ETH Zurich
 - Relationship: Master's thesis advisor
-- Email: reference3@ethz.ch
+- Email: reference3@example.org
 
 **Note**: Always ask permission before listing someone as a reference
 
