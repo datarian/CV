@@ -247,6 +247,20 @@ Your resume content never leaves your machine, and nothing personal is part of t
 If you fork this repository, run `git status` before pushing and confirm no `PERSONAL_PROFILE.md`,
 PDFs, or files under `resumes/customized/` are staged.
 
+**Privacy linter.** Private files are not the only risk: a real phone number pasted into a
+tracked example leaks just as well. `scripts/privacy_lint.py` scans tracked files for personal
+data. It reads your address, phone, email, LinkedIn handle, birth date and salary figures from
+your local `PERSONAL_PROFILE.md` at runtime, so the patterns themselves are never committed, and
+adds generic detectors (Swiss phone numbers, email addresses, birth dates, home paths, CHF
+amounts). Enable it as a pre-commit hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+CI runs the generic detectors on every pull request. Public matches (a library author's email,
+say) go into `.privacy-allowlist`, or mark a single line with `privacy-lint: allow`.
+
 ## Customize it for another market
 
 The system is built to be adapted. Edit the knowledge base and template (under `docs/` and

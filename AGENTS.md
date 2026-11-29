@@ -103,6 +103,9 @@ The CV uses:
 ## Development Notes
 
 - The `.gitignore` excludes LaTeX build artifacts (`*.log`, `*.aux`, `*.out`, `*.gz`) and all personal data (profile, customized/compiled resumes, PDFs, portrait photos)
+- Personal data in tracked files is blocked by `scripts/privacy_lint.py`: a pre-commit hook
+  (`git config core.hooksPath .githooks`, once per clone) with rules built from the local profile,
+  plus generic detectors in CI. Never weaken a finding by adding private data to `.privacy-allowlist`.
 - Primary data source is `docs/PERSONAL_PROFILE.md` - the comprehensive profile all resumes draw from
 - If information is missing, check `docs/MISSING_INFORMATION.md` (the profile coach's gap ledger), then ask the user
 - All resume generation should reference `docs/PERSONAL_PROFILE.md` for consistency and completeness
