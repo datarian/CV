@@ -32,7 +32,7 @@
 | Section Header | 11pt | Bold | Light Blue | Professional Experience |
 | Job Title (Entry) | 11pt | Bold | Black | Senior ML Engineer |
 | Body Text | 11pt | Regular | Black | Standard paragraph text |
-| Metadata/Dates | 10-11pt | Regular | Dark Grey | since 05/2021 |
+| Metadata/Dates | 10-11pt | Regular | Dark Grey | since 05.2021 |
 | Contact Info | 10pt | Regular | Black | fl.ho@proton.me |
 
 ---
@@ -95,7 +95,7 @@
 ### Professional Experience
 
 ```latex
-\cventry{since 05/2021}{Job Title}{Company Name}{Location}{}{
+\cventry{since 05.2021}{Job Title}{Company Name}{Location}{}{
 Brief role description paragraph (1-2 sentences).
 \begin{itemize}
 \item Achievement starting with action verb, including metrics
@@ -105,7 +105,7 @@ Brief role description paragraph (1-2 sentences).
 ```
 
 **Key Elements:**
-- Dates: Format as "MM/YYYY -- MM/YYYY" or "since MM/YYYY"
+- Dates: Format as "MM.YYYY -- MM.YYYY" or "since MM.YYYY"
 - Description: 1-2 sentence summary before bullets
 - Bullets: per-role budget in `docs/knowledge/experience_bullet_standards.md` (current role 3–5, capped; prior 2–3; older 1–2), start with action verbs
 - Metrics: Always include when possible (%, numbers, scale)
@@ -125,7 +125,7 @@ Brief role description paragraph (1-2 sentences).
 ### Education
 
 ```latex
-\cventry{MM/YYYY -- MM/YYYY}{Degree Title}{Institution}{Grade: X/Y}{}{
+\cventry{MM.YYYY -- MM.YYYY}{Degree Title}{Institution}{Grade: X/Y}{}{
 Additional details: focus areas, thesis topic, honors
 }
 ```
