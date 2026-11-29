@@ -32,9 +32,13 @@ Elements, in this order:
 3. Place and date, e.g. «Zürich, 29. November 2026».
 4. Subject line in bold: the exact job title from the posting, plus its reference number if
    there is one; without the word «Betreff» [Upreer].
-5. Greeting: «Sehr geehrte Frau Keller» / «Sehr geehrter Herr Keller» when a name is known —
-   copy the spelling from the posting or the company website [jobs.ch-8]; otherwise
-   «Sehr geehrte Damen und Herren».
+5. Greeting: «Sehr geehrte Frau Keller» / «Sehr geehrter Herr Keller» when a name and the
+   form of address are known — copy the spelling from the posting or the company website
+   [jobs.ch-8]. When the name is known but no source states Frau/Herr, use the gender-neutral
+   «Guten Tag Vorname Nachname» (several contacts: «Guten Tag Lauren Muster, guten Tag Kim
+   Beispiel»); never infer the form of address from a first name. With no name:
+   «Sehr geehrte Damen und Herren». No comma after the greeting; the body starts with a
+   capital.
 6. Body (§3).
 7. «Freundliche Grüsse» — «Mit freundlichen Grüssen» reads as dated [Truast].
 8. Name (typed; a scanned signature is optional).
