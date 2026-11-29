@@ -72,3 +72,6 @@ docs/job_postings/
 # Planning documents (kept local, not part of the published system)
 docs/plans/
 docs/superpowers/
+
+# Private source material (references, diplomas, reviews)
+docs/sources/
