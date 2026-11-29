@@ -35,7 +35,7 @@ Elements, in this order:
 5. Greeting: «Sehr geehrte Frau Keller» / «Sehr geehrter Herr Keller» when a name and the
    form of address are known — copy the spelling from the posting or the company website
    [jobs.ch-8]. When the name is known but no source states Frau/Herr, use the gender-neutral
-   «Guten Tag Vorname Nachname» (several contacts: «Guten Tag Lauren Muster, guten Tag Kim
+   «Guten Tag Vorname Nachname» (several contacts: «Guten Tag Alex Muster, guten Tag Kim
    Beispiel»); never infer the form of address from a first name. With no name:
    «Sehr geehrte Damen und Herren». No comma after the greeting; the body starts with a
    capital.
