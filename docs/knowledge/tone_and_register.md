@@ -6,6 +6,7 @@ that shapes wording cites this file rather than restating the rules, so they can
 
 - `resume-content-generation` — writes to this register.
 - `resume-content-review` — flags violations (Cultural Fit / hyperbole).
+- `resume-cover-letter-review` — applies the § Letters register to cover letters.
 - `docs/style-guide/DESIGN_SYSTEM.md` §7 and `docs/style-guide/pdf/CV_STYLE_GUIDE.md` §10.1 —
   defer to this file for writing voice; they keep only visual/format concerns.
 
@@ -118,3 +119,41 @@ Swiss credibility):
 
 A resume can be quantified, specific, and ATS-strong **and** understated — that combination is
 the target, not a trade-off.
+
+## Letters: understatement with an edge
+
+Cover letters (Motivationsschreiben) keep the core principle — evidence over adjectives — with
+these differences. Structure and the never-do list are in `cover_letter_standards.md`.
+
+1. **First person and active verbs.** Letters are written as «ich»; rule 6 (no pronouns)
+   applies to CVs only. Use the indicative for facts and intentions («Ich habe … gebaut»,
+   «Ich möchte … aufbauen»); no hedges («könnte», «eventuell», «vielleicht»,
+   «würde mich freuen, wenn»).
+2. **Show wanting the job through precision, not adjectives.** Name the project or initiative
+   that draws the candidate, what moves them *toward* the role, and what they would take on
+   first [jobs.ch, HSG]. «Grosses Interesse», «begeistert», «leidenschaftlich» say nothing; a
+   concrete first step says a lot.
+3. **Confident, not arrogant.** «Selbstbewusst, aber nicht überheblich» [Truast]; neither
+   excessive modesty nor self-promotion — «Sachlichkeit und Selbstsicherheit» [Job Selection].
+   Team results in team wording. State what was done and what comes next; let the reader
+   conclude.
+4. **The edge.** At least one specific, verifiable point of view about the work itself — what
+   matters in it, learned from experience. Gaps named directly, with the plan. A direct closing:
+   «Gerne zeige ich Ihnen im Gespräch, wie ich … angehe.»
+
+| Superman (too much) | Too little | Swiss letter |
+|---|---|---|
+| «Als ausgewiesener Experte bringe ich genau das mit, was Sie suchen.» | «Vielleicht könnte meine Erfahrung mit Datenpipelines für Sie interessant sein.» | «Die Datenpipeline für Sensordaten von 2'000 Geräten habe ich von Grund auf gebaut und betrieben. Genau diese Arbeit steht in Ihrem Projekt X an.» |
+| «Ich bin der perfekte Kandidat für diese Stelle.» | «Ich hoffe, Sie mit meiner Bewerbung überzeugen zu können.» | «Als Erstes möchte ich die Qualitätsprüfung der Messdaten aufbauen: Plausibilitätsregeln, Lücken, Ausreisser.» |
+| «Über eine Chance würde ich mich riesig freuen!» | «Für Rückfragen stehe ich gerne zur Verfügung.» | «Gerne zeige ich Ihnen im Gespräch, wie ich die Qualitätsprüfung angehe. Meine Kündigungsfrist beträgt drei Monate.» |
+
+**Superman check** (the cover-letter reviewer sweeps for both directions):
+
+- *Too much:* superlatives and intensifiers; sole ownership of team results; self-ratings
+  without evidence («ausgewiesener Experte», «der perfekte Kandidat»); claims of fit without
+  evidence («bringe genau das mit, was Sie suchen»); pleading.
+- *Too little:* hedges and conditionals; apologising for a gap; passive or empty closings
+  («stehe für Rückfragen zur Verfügung», «hoffe auf eine positive Rückmeldung»).
+
+Sources for this section: jobs.ch Job Coach (*Der verflixte erste Satz*, *8 Dinge*), HSG Career
+Services, Truast, Job Selection — full references in `cover_letter_standards.md` § Sources.
