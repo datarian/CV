@@ -49,6 +49,11 @@ Length and layout:
 - One A4 page at most: about 250–400 words in 2–4 body paragraphs [jobs.ch-8, Upreer, Truast,
   Job Selection].
 - Same fonts and header design as the CV; 11–12 pt; flush left, not justified [jobs.ch-8].
+- Margins about 25 mm left and right, 20 mm top and bottom (house rule). Set the letter's
+  page geometry explicitly; don't copy the CV's: its `\geometry{scale=0.9}` leaves about 10 mm,
+  which in a single-column letter gives lines of about 130 characters.
+- Subject line on one or two lines. If it wraps, break it deliberately (e.g. after a dash, with
+  `\newline`) so no single word is left alone on the second line.
 - «ss», never «ß»; numbers as in `swiss_market_conventions.md` (`10'000`, `99.99 %`).
 - The language of the posting [Upreer, IamExpat].
 
