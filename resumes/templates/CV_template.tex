@@ -1,15 +1,8 @@
-% !TEX TS-program = xlualatex
+% !TEX TS-program = xelatex
 % !TEX encoding = UTF-8 Unicode
 %
-% Generic CV Template - Data-driven resume template
-% Data source: docs/PERSONAL_PROFILE.md
-% Target: Swiss tech market - ML Engineer, MLOps, Engineering Manager, Senior Data Scientist roles
-%
-% USAGE:
-% 1. Copy this file to resumes/customized/YYYY_MM_DD_company_role.tex
-% 2. Replace all [PLACEHOLDER] values with actual data from PERSONAL_PROFILE.md
-% 3. Customize sections based on target role requirements
-% 4. Compile with: xelatex YYYY_MM_DD_company_role.tex
+% CV ([Language]) - [Company], [Role]
+% Source: resumes/customized/[id]/resume_content.md
 %
 
 \documentclass[10pt,a4paper,sans]{moderncv}
@@ -20,7 +13,7 @@
 \usepackage[style=iso]{datetime2}
 
 % fonts, language
-\usepackage[english]{babel}                  % Change to [german] for German version
+\usepackage[english]{babel}
 % FontAwesome is loaded automatically by moderncv
 
 % geometry, layout
@@ -71,10 +64,6 @@
     \usebox{\cventryyearbox}}%
   \ifx&#7&\else\vspace*{-4pt}\cvitem[#1]{}{\small#7}\fi}
 \makeatother
-% Typesetting tips (see resume-render-pdf references, "Layout pitfalls"):
-% - tie short endings so they don't wrap alone:  EUR~2~Mio.,  mit~LiteLLM.
-% - protect hyphenated compounds in the header title: \mbox{KI-Systeme}
-% - never put \vspace directly after \section{} (breaks the first entry's spacing)
 
 \let\originalrecomputecvlengths\recomputecvlengths
 \renewcommand*{\recomputecvlengths}{%
@@ -86,12 +75,10 @@
 % ===============================
 % PERSONAL DATA VARIABLES
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Personal Information section
-% IMPORTANT: Replace ALL [PLACEHOLDER] values with actual data
 
 \firstname{\textcolor{color2}{[First Name]}}
 \familyname{\textcolor{color2}{[Last Name]}}
-\title{[Job Title Tailored to Target Role]}              % Examples: "ML Engineer | MLOps", "Senior Data Scientist", "Engineering Manager"
+\title{[Job Title Tailored to Target Role]}
 \address{[Street and Number]}{[Postal Code] [City]}
 \phone[mobile]{[Your Phone Number]}
 \email{[your.email@example.com]}
@@ -100,10 +87,8 @@
 % Extra icons use the same colour, size and spacing as moderncv's built-in contact icons
 \extrainfo{{\color{default-socialicon-color}\small\faBirthdayCake}~[DD.MM.YYYY] \\ {\color{default-socialicon-color}\small\faGlobeEurope}~[Nationality]}
 
-\photo[72pt][0.4pt]{[photo_filename.jpg]}               % Place photo in same directory as .tex file
+\photo[72pt][0.4pt]{[photo_filename.jpg]}
 
-%----------------------------------------------------------------------------------
-%            CONTENT - CUSTOMIZE SECTIONS BASED ON TARGET ROLE
 %----------------------------------------------------------------------------------
 \begin{document}
 
@@ -112,11 +97,6 @@
 % ===============================
 % PROFESSIONAL SUMMARY
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Current Career Status + Key Achievements
-% CUSTOMIZATION: Tailor this 2-3 sentence summary to emphasize aspects most relevant to target role
-% - For ML Engineer: Technical depth, system architecture, production ML
-% - For MLOps: Infrastructure, automation, deployment velocity, reliability
-% - For Manager: Team leadership, strategic impact, cross-functional coordination
 
 \vspace{-0.5em}
 \section{Professional Summary}
@@ -126,12 +106,6 @@
 % ===============================
 % CORE COMPETENCIES / TECHNICAL EXPERTISE
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Technical Skills + Professional Experience
-% CUSTOMIZATION: Choose section title and emphasis based on role
-% - "Technical Leadership \& System Architecture" for senior IC roles
-% - "MLOps Expertise \& Infrastructure" for platform/ops roles
-% - "Leadership \& Management Experience" for manager roles
-% Select 3-4 most relevant competency areas and write focused descriptions
 
 \section{[Core Competencies / Technical Leadership / MLOps Expertise]}
 \cvitem{[Competency Area 1]}{\textbf{[Skill Category]}: [Description with quantifiable achievements and technologies used]}
@@ -143,32 +117,18 @@
 % ===============================
 % PROFESSIONAL EXPERIENCE
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Professional Experience section
-% CUSTOMIZATION: Adjust bullet points and emphasis based on target role
-% - Use \cventry{dates}{title}{company}{location}{}{description}
-% - NEVER change official job titles
-% - Emphasize different aspects of same role based on target position
 
 \section{Experience}
 
-% Current Role - Always feature prominently with detailed achievements
 \cventry{since [MM.YYYY]}{[Official Job Title]}{[Company Name]}{[City]}{}{[Comprehensive description emphasizing aspects relevant to target role. Include: scope, team size, key technologies, quantifiable achievements. Draw from PERSONAL_PROFILE.md Professional Experience section]}
 
-% Previous Roles - Include 2-4 previous roles with decreasing detail
 \cventry{[MM.YYYY] - [MM.YYYY]}{[Official Job Title]}{[Company Name]}{[City]}{}{[Description focusing on transferable skills and achievements relevant to target role]}
 
 \cventry{[MM.YYYY] - [MM.YYYY]}{[Official Job Title]}{[Company Name]}{[City]}{}{[Brief description for older roles, focusing on foundational skills]}
 
-% Optional: Additional earlier experience if relevant
-% \cventry{[MM.YYYY] - [MM.YYYY]}{[Official Job Title]}{[Company Name]}{[City]}{}{[Brief description]}
-
 % ===============================
 % EDUCATION
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Education section
-% CUSTOMIZATION: Adjust emphasis based on role
-% - For technical roles: Emphasize technical curriculum
-% - For leadership roles: Highlight project management, collaboration aspects
 
 \section{Education}
 \cventry{[MM.YYYY] -- [MM.YYYY]}{[Degree Name]}{[Institution]}{[City]}{}{[Curriculum highlights, thesis topic, grade. Emphasize aspects relevant to target role]}
@@ -178,11 +138,6 @@
 % ===============================
 % TECHNICAL SKILLS / TECHNOLOGY STACK
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Technical Skills section
-% CUSTOMIZATION: Select and organize technologies based on job requirements
-% - Prioritize technologies mentioned in job description
-% - Group logically (MLOps/Cloud/Languages/Databases)
-% - Use job-appropriate category names
 
 \section{[Core Technologies / Technical Skills / Technology Stack]}
 \cvitem{[Category 1]}{[Technologies, tools, frameworks - prioritize based on job requirements]}
@@ -190,17 +145,9 @@
 \cvitem{[Category 3]}{[Technologies, tools, frameworks]}
 \cvitem{[Category 4]}{[Technologies, tools, frameworks]}
 
-% Optional: Add more categories if needed
-% \cvitem{[Category 5]}{[Technologies, tools, frameworks]}
-
 % ===============================
 % KEY PROJECTS / ACHIEVEMENTS
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Projects Portfolio + Key Achievements
-% CUSTOMIZATION: Select 2-4 most relevant projects based on target role
-% - Use Challenge-Solution-Impact format (line breaks inside entries: \newline, never \\ -- it ends the table row)
-% - Quantify impact wherever possible
-% - Choose projects that demonstrate required skills
 
 \section{[Key Projects / Major Achievements / Notable Projects]}
 \cventry{}{[Project Name]}{[Company]}{}{}{%
@@ -221,14 +168,9 @@
 \textbf{Impact}: [Quantifiable results and business value]
 }
 
-% Optional: Add 4th project if space permits and it's highly relevant
-% \cventry{}{[Project Name]}{[Company]}{}{}{...}
-
 % ===============================
 % LANGUAGES
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Languages section
-% Note: Language skills are highly valued in Swiss market - always include
 
 \section{Languages}
 % two compact rows; keep the CEFR level in every entry (Swiss convention)
@@ -236,125 +178,19 @@
 \cvdoubleitem{[Language 3]}{[Proficiency level] ([CEFR])}{[Language 4]}{[Proficiency level] ([CEFR])}
 
 % ===============================
-% OPTIONAL SECTIONS
-% ===============================
-% Add these sections if they strengthen your application for the target role
-
-% International Experience (valuable for global companies)
-% \section{International Experience}
-% \cventry{[MM.YYYY] -- [MM.YYYY]}{[Location/Country]}{[Institution/Company]}{}{}{[Brief description of experience and its relevance]}
-
-% Certifications (include if relevant and recent)
-% \section{Certifications \& Continuous Learning}
-% \cvitem{[Certification Name]}{[Issuing Organization], [Year]}
-% \cvitem{Recent Technologies}{[Self-taught skills or recent learning relevant to role]}
-
-% Open Source / Community (valuable for many tech roles)
-% \section{Open Source \& Community}
-% \cvitem{Contributions}{[Brief description of open source work, communities you're active in]}
-
-% ===============================
 % PERSONAL INTERESTS
 % ===============================
-% Source: docs/PERSONAL_PROFILE.md - Personal Interests section
-% CUSTOMIZATION: Include based on company culture
-% - Skip for very formal applications
-% - Include for startups/culture-focused companies
-% - Highlight interests that demonstrate relevant soft skills
 
 \section{Personal}
 \cvitem{}{[Brief statement about professional characteristics: analytical skills, problem-solving approach, team collaboration style]}
 \cvitem{Interests}{[Hobbies and interests that may resonate with company culture or demonstrate relevant soft skills]}
 
-% Optional: More detailed interests breakdown
-% \cvitem{[Interest Category]}{[Specific activities or projects]}
-
 % ===============================
 % RESUME META - ALWAYS INCLUDE
 % ===============================
-% This demonstrates technical skills and provides transparency
-
 \vspace{1em}
 \begin{center}
 \textit{\small Curious how this resume was built? Explore the system at \url{github.com/datarian/CV}}
 \end{center}
 
 \end{document}
-
-% ===============================
-% TEMPLATE CUSTOMIZATION GUIDE
-% ===============================
-%
-% WORKFLOW FOR CREATING JOB-SPECIFIC RESUME:
-%
-% 1. COPY TEMPLATE
-%    cp resumes/templates/CV_template.tex resumes/customized/YYYY_MM_DD_company_role.tex
-%
-% 2. ANALYZE JOB POSTING
-%    - Identify required vs nice-to-have skills
-%    - Note specific technologies mentioned
-%    - Understand role emphasis (IC vs leadership, infrastructure vs ML development)
-%
-% 3. CUSTOMIZE SECTIONS (in order of importance)
-%    a) Title: Tailor job title to match target role terminology
-%    b) Professional Summary: 2-3 sentences emphasizing most relevant aspects
-%    c) Core Competencies: Choose 3-4 areas that match job requirements
-%    d) Experience: Rewrite bullet points to emphasize relevant aspects
-%    e) Projects: Select 2-4 projects that best demonstrate required skills
-%    f) Technologies: Prioritize and organize based on job description
-%
-% 4. KEYWORD OPTIMIZATION
-%    - Include exact technology names from job posting
-%    - Use similar terminology (e.g., "MLOps" vs "ML Infrastructure")
-%    - Add industry-specific terms
-%
-% 5. COMPILE AND REVIEW
-%    cd resumes/customized/
-%    xelatex YYYY_MM_DD_company_role.tex
-%    # Review PDF for ATS compatibility and visual appeal
-%
-% 6. CLEAN UP (find instead of rm globs: zsh aborts the whole rm on the first unmatched glob)
-%    find . -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.out' -o -name '*.fls' \
-%         -o -name '*.fdb_latexmk' -o -name '*.gz' -o -name '*.toc' \) -delete
-%
-% ROLE-SPECIFIC EMPHASIS GUIDELINES:
-%
-% FOR ML ENGINEER ROLES:
-% - Emphasize: System architecture, model development, production ML systems
-% - Highlight: Technical depth, scalability, distributed systems
-% - Technologies: ML frameworks, serving platforms, experimentation tools
-% - Projects: End-to-end ML system design, model optimization
-%
-% FOR MLOPS / PLATFORM ENGINEER ROLES:
-% - Emphasize: Infrastructure automation, deployment velocity, reliability
-% - Highlight: CI/CD, monitoring, operational metrics (uptime, deployment frequency)
-% - Technologies: Kubernetes, cloud platforms, IaC tools, monitoring stack
-% - Projects: Platform migrations, infrastructure modernization, automation
-%
-% FOR ENGINEERING MANAGER / TECHNICAL LEAD ROLES:
-% - Emphasize: Team leadership, strategic impact, cross-functional coordination
-% - Highlight: Team size, mentoring, process improvements, stakeholder management
-% - Technologies: Balance technical depth with breadth
-% - Projects: Team achievements, organizational improvements, strategic initiatives
-%
-% FOR SENIOR DATA SCIENTIST ROLES:
-% - Emphasize: Research to production, experimentation, statistical rigor
-% - Highlight: Business impact, model performance improvements, scientific approach
-% - Technologies: ML/stats libraries, experiment tracking, data analysis tools
-% - Projects: High-impact ML solutions, novel approaches, measurable business value
-%
-% SWISS MARKET BEST PRACTICES:
-% - Always include language skills (German, English, French highly valued)
-% - Mention Swiss citizenship/work permit status
-% - Include salary expectations if appropriate for role level
-% - Highlight international experience (shows cultural adaptability)
-% - Keep format professional and clean (Swiss preference for structured, clear documents)
-% - 2-3 pages is acceptable for senior roles (don't feel constrained to 1 page)
-%
-% ATS OPTIMIZATION:
-% - Use standard section names (Experience, Education, Skills)
-% - Include keywords from job description naturally throughout
-% - Avoid graphics/charts in main content (photo is OK in moderncv header)
-% - Use standard fonts (moderncv default fonts work well)
-% - Ensure all important text is actual text (not in images)
-%

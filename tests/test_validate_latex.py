@@ -48,6 +48,20 @@ class Placeholders(unittest.TestCase):
         self.assertEqual([i.line_num for i in issues], [2])
 
 
+class TemplateInstructions(unittest.TestCase):
+    def test_leftover_instructions_give_one_warning_at_the_first_line(self):
+        issues = []
+        content = "\\section{Profil}\n% CUSTOMIZATION: Tailor this\n% Source: docs/PERSONAL_PROFILE.md - Languages\n"
+        vl.validate_template_instructions(content, issues)
+        self.assertEqual([(i.severity, i.line_num) for i in issues], [("warning", 2)])
+        self.assertIn("2 template instruction", issues[0].message)
+
+    def test_section_dividers_and_layout_comments_are_fine(self):
+        issues = []
+        vl.validate_template_instructions(PREAMBLE + "% ====\n% PROFIL\n% ====\n", issues)
+        self.assertEqual(issues, [])
+
+
 class DocumentClass(unittest.TestCase):
     def test_non_moderncv_class_is_an_error(self):
         found = errors("", preamble=PREAMBLE.replace("{moderncv}", "{article}"))
@@ -60,6 +74,7 @@ class Template(unittest.TestCase):
         issues = []
         vl.validate_document_class(content, issues)
         vl.validate_cventry_args(content, issues)
+        vl.validate_template_instructions(content, issues)
         self.assertEqual([str(i) for i in issues], [])
 
 

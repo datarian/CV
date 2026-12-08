@@ -53,7 +53,9 @@ Parse `resume_content.md` (located in `resumes/customized/{id}/resume_content.md
 
 Copy `resumes/templates/CV_template.tex` to `resumes/customized/{id}/{id}.tex`.
 
-Replace all `[PLACEHOLDER]` values with content from `resume_content.md`:
+Replace all `[PLACEHOLDER]` values with content from `resume_content.md`, including the
+two header comment lines (language, company, role, source path). Copy no other comments in:
+the template only keeps section dividers and the reasons behind its layout patches.
 
 - **Professional Summary**: mention the same metrics listed in `summary_highlights`, and bold them using `\textbf{}` (e.g., `\textbf{8+ years}`, `\textbf{99.9\% uptime}`).
 

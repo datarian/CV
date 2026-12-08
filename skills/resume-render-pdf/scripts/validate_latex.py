@@ -8,6 +8,7 @@ Performs pre-compilation checks to catch common errors:
 - Validates placeholder replacement
 - Checks for common LaTeX syntax errors
 - Verifies the document class is moderncv
+- Warns about template instruction comments left in the CV
 
 Usage:
     ./validate_latex.py <path-to-tex-file>
@@ -115,6 +116,21 @@ def validate_placeholders(content: str, issues: List[ValidationIssue]):
             f"Unreplaced placeholder: {placeholder}"))
 
 
+# Fill-in instructions from older versions of CV_template.tex; they don't belong in a CV.
+TEMPLATE_INSTRUCTION = re.compile(
+    r'^\s*%.*(CUSTOMIZATION:|USAGE:|IMPORTANT: Replace|Source: docs/PERSONAL_PROFILE\.md'
+    r'|TEMPLATE CUSTOMIZATION GUIDE)')
+
+
+def validate_template_instructions(content: str, issues: List[ValidationIssue]):
+    """Warn once if template fill-in instruction comments were copied into the CV."""
+    lines = [n for n, line in enumerate(content.splitlines(), 1) if TEMPLATE_INSTRUCTION.match(line)]
+    if lines:
+        issues.append(ValidationIssue(lines[0], 'warning',
+            f"{len(lines)} template instruction comment(s) left in the file "
+            "(CUSTOMIZATION:, Source: docs/PERSONAL_PROFILE.md, ...); remove them"))
+
+
 def validate_document_class(content: str, issues: List[ValidationIssue]):
     """Check that the document class is moderncv (it loads fontspec itself under XeLaTeX)."""
     if not re.search(r'\\documentclass(\[[^\]]*\])?\{moderncv\}', strip_comments(content)):
@@ -156,6 +172,7 @@ def main():
     validate_cventry_args(content, issues)
     validate_placeholders(content, issues)
     validate_document_class(content, issues)
+    validate_template_instructions(content, issues)
     validate_github_link(content, issues)
 
     # Report results
