@@ -7,7 +7,7 @@ Performs pre-compilation checks to catch common errors:
 - Checks cventry commands have exactly 6 arguments
 - Validates placeholder replacement
 - Checks for common LaTeX syntax errors
-- Verifies required packages are declared
+- Verifies the document class is moderncv
 
 Usage:
     ./validate_latex.py <path-to-tex-file>
@@ -53,10 +53,22 @@ def validate_moderncv_style(content: str, issues: List[ValidationIssue]):
                 "Other styles cause multi-page errors."))
 
 
+def strip_comments(content: str) -> str:
+    """Blank out LaTeX comments (unescaped % to end of line), keeping line numbers."""
+    return re.sub(r'(?<!\\)%.*', '', content)
+
+
 def validate_cventry_args(content: str, issues: List[ValidationIssue]):
-    """Check that all cventry commands have exactly 6 arguments."""
-    # Pattern to match \cventry{...}{...}{...}{...}{...}{...}
-    cventry_pattern = r'\\cventry'
+    """Check that all cventry commands in the document body have exactly 6 arguments."""
+    # Only the body holds entries: the preamble may redefine \cventry (\renewcommand)
+    # and use helper macros such as \cventryyearbox. Comments are ignored. Blanking
+    # (not cutting) keeps line numbers intact.
+    content = strip_comments(content)
+    body_start = content.find(r'\begin{document}')
+    if body_start > 0:
+        content = re.sub(r'[^\n]', ' ', content[:body_start]) + content[body_start:]
+    # (?![A-Za-z@]) stops \cventry from matching \cventryyearbox and similar macros.
+    cventry_pattern = r'\\cventry(?![A-Za-z@])'
 
     for match in re.finditer(cventry_pattern, content):
         line_num = content[:match.start()].count('\n') + 1
@@ -94,6 +106,7 @@ def validate_cventry_args(content: str, issues: List[ValidationIssue]):
 def validate_placeholders(content: str, issues: List[ValidationIssue]):
     """Check for unreplaced [PLACEHOLDER] values."""
     placeholder_pattern = r'\[PLACEHOLDER[^\]]*\]'
+    content = strip_comments(content)  # the template's instructions mention [PLACEHOLDER]
 
     for match in re.finditer(placeholder_pattern, content):
         line_num = content[:match.start()].count('\n') + 1
@@ -102,15 +115,11 @@ def validate_placeholders(content: str, issues: List[ValidationIssue]):
             f"Unreplaced placeholder: {placeholder}"))
 
 
-def validate_required_packages(content: str, issues: List[ValidationIssue]):
-    """Check that required packages are included."""
-    required_packages = ['moderncv', 'fontspec', 'moderntimeline']
-
-    for package in required_packages:
-        pattern = rf'\\usepackage.*\{{[^}}]*{package}[^}}]*\}}'
-        if not re.search(pattern, content):
-            issues.append(ValidationIssue(0, 'warning',
-                f"Missing recommended package: {package}"))
+def validate_document_class(content: str, issues: List[ValidationIssue]):
+    """Check that the document class is moderncv (it loads fontspec itself under XeLaTeX)."""
+    if not re.search(r'\\documentclass(\[[^\]]*\])?\{moderncv\}', strip_comments(content)):
+        issues.append(ValidationIssue(0, 'error',
+            "Document class must be moderncv: \\documentclass[...]{moderncv}"))
 
 
 def validate_github_link(content: str, issues: List[ValidationIssue]):
@@ -146,7 +155,7 @@ def main():
     validate_moderncv_style(content, issues)
     validate_cventry_args(content, issues)
     validate_placeholders(content, issues)
-    validate_required_packages(content, issues)
+    validate_document_class(content, issues)
     validate_github_link(content, issues)
 
     # Report results
