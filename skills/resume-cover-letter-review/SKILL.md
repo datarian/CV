@@ -30,7 +30,7 @@ example sentence. Rewriting the letter is the writer's job.
 | The letter | a `.md` file, or a section of the application-strategy document given as `path#Heading` | yes |
 | The CV content | `resumes/customized/{id}/resume_content.md` | yes |
 | The profile | `docs/PERSONAL_PROFILE.md` (incl. Core Drivers, Trade-offs, Non-goals, Arbeitszeugnis records) | yes for Mode A |
-| The job posting | a file, pasted text, or the strategy document's position overview | yes |
+| The job posting | `resumes/customized/{id}/posting.pdf` or `posting.md`; else pasted text or the strategy document's position overview | yes |
 | The strategy brief | the orchestrator's brief, if available | optional |
 
 If the profile is not readable, run the grounding pass in **Mode B** (flag, do not confirm; see

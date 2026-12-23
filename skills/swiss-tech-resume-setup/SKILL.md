@@ -52,7 +52,8 @@ directory), never in the plugin cache.
      compiled PDFs / customized resumes) before they add real data.
 2. **Output directories** — create `resumes/customized/` and `resumes/compiled/`
    in the user's project if absent. Generated resume sources and timestamped
-   PDFs land here.
+   PDFs land here. If the user wants a photo on the CV, create `resources/` too
+   (gitignored): it is the only place portraits are kept.
 
 ## Step 3 — Hand off to the pipeline
 

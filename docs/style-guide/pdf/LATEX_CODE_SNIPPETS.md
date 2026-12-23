@@ -490,11 +490,8 @@ latexmk -xelatex -pvc CV_filename.tex
 
 ### Fix Photo Not Showing
 ```latex
-% Use absolute path
-\photo[64pt][0.4pt]{photo.jpg}
-
-% Or ensure relative path is correct from compilation directory
-\photo[64pt][0.4pt]{../resources/photo.jpg}
+% Paths are relative to the .tex file's folder (resumes/customized/{id}/)
+\photo[64pt][0.4pt]{../../../resources/photo.jpg}
 ```
 
 ### Fix Compilation Error

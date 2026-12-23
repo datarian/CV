@@ -59,6 +59,8 @@ the template only keeps section dividers and the reasons behind its layout patch
 
 - **Professional Summary**: mention the same metrics listed in `summary_highlights`, and bold them using `\textbf{}` (e.g., `\textbf{8+ years}`, `\textbf{99.9\% uptime}`).
 
+- **Photo**: portraits live only in the project's `resources/` folder. Point `\photo` at `../../../resources/<file>`; never copy the image into the application folder.
+
 **Section header spacing rule**: Never leave a blank line between `\section{}` and its first content item — blank lines create paragraph breaks and inconsistent visual gaps.
 
 Correct:
@@ -100,7 +102,7 @@ The script runs XeLaTeX (two passes for cross-references) and reports errors. If
 ### 5. Move output to compiled directory
 
 ```bash
-mv resumes/customized/{id}/{id}.pdf resumes/compiled/YYYY_MM_DD_HH_MM_{id}_CV_en.pdf
+mv resumes/customized/{id}/{id}.pdf resumes/compiled/YYYY_MM_DD_HH_MM_{company}_{role}_CV_{lang}.pdf
 ```
 
 Use the current timestamp for the filename prefix.
@@ -190,10 +192,11 @@ After rendering is complete and content-approved, design quality assurance is ha
 ## Output Naming Convention
 
 ```
-resumes/compiled/YYYY_MM_DD_HH_MM_{company}_{role}_CV_en.pdf
+resumes/compiled/YYYY_MM_DD_HH_MM_{company}_{role}_CV_{lang}.pdf
 ```
 
-Example: `resumes/compiled/2025_10_14_14_30_frontify_senior_llm_engineer_CV_en.pdf`
+Example: `resumes/compiled/2025_11_10_14_30_google_ml_engineer_CV_en.pdf`. Cover letters use
+`cover_letter` in place of `CV`.
 
 ---
 

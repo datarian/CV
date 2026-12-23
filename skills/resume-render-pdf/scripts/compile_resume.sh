@@ -3,11 +3,11 @@
 # Compile LaTeX resume using XeLaTeX and clean up build artifacts.
 #
 # Usage (run from the repository root):
-#     bash skills/swiss-tech-resume-builder/scripts/compile_resume.sh <path-to-tex-file>
+#     bash skills/resume-render-pdf/scripts/compile_resume.sh <path-to-tex-file>
 #
 # Example:
-#     bash skills/swiss-tech-resume-builder/scripts/compile_resume.sh \
-#          resumes/customized/2025_11_10_company_role.tex
+#     bash skills/resume-render-pdf/scripts/compile_resume.sh \
+#          resumes/customized/2025_11_10_company_role/2025_11_10_company_role.tex
 #
 # Requirements:
 #     - XeLaTeX installed (from TeX Live or MacTeX)

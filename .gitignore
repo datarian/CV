@@ -21,9 +21,7 @@ docs/MISSING_INFORMATION.md
 docs/JOB_AGENT_RESEARCH.md
 
 # Portrait photos
-resources/CV_Portrait_*.jpg
-resources/*.jpg
-resources/*.png
+resources/
 
 # Compiled PDFs (contain personal information)
 *.pdf
@@ -52,7 +50,6 @@ ehthumbs.db
 Thumbs.db
 CV_en_Florian_Hochstrasser.pdf
 CV_en_Florian_Hochstrasser.tex
-resumes/templates/CV_portrait_casual.jpg
 
 # Development tools
 .worktrees/
@@ -66,11 +63,7 @@ resumes/web-builder/
 # Claude Code local settings, personal commands, worktrees (private)
 .claude/
 
-# Private job postings and company analyses (personal data)
-docs/job_postings/
-
 # Planning documents (kept local, not part of the published system)
-docs/plans/
 docs/superpowers/
 
 # Private source material (references, diplomas, reviews)
