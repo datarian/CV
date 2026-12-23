@@ -242,6 +242,8 @@ Your resume content never leaves your machine, and nothing personal is part of t
 - `docs/PERSONAL_PROFILE.md`, your generated resumes (`resumes/customized/`, `resumes/compiled/`),
   all PDFs, and any portrait photos are kept local and are excluded from version control by
   default.
+- The salary benchmark sends age, gender, education and the job's details, but no name, to two
+  federal salary calculators. You confirm the values first.
 - Only the generic system — skills, knowledge base, style guide, template, and an *example*
   profile with placeholder data — is public.
 
@@ -277,7 +279,8 @@ version with the same two `/plugin` commands, or clone your fork for the other a
 
 ## Resources
 
-- Swiss official salary calculator: <https://www.salarium.bfs.admin.ch/>
+- Swiss federal salary calculators: [Salarium](https://www.salarium.bfs.admin.ch/) and
+  [SECO's national wage calculator](https://nlr.seco.admin.ch/lohnberechnung)
 - moderncv documentation: <https://ctan.org/pkg/moderncv>
 - Agent Skills standard: <https://agentskills.io/specification>
 - Claude Code plugins: <https://code.claude.com/docs/en/plugins>

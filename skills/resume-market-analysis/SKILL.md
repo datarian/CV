@@ -3,7 +3,7 @@ name: resume-market-analysis
 description: Research the Swiss tech job market for a target role — salary benchmarks, in-demand skills, ATS keywords, and competitive positioning. Use when analyzing a job posting or planning resume positioning for a Swiss tech position.
 ---
 
-> **Bundled reference files.** Paths beginning with `docs/` are bundled with this skill
+> **Bundled reference files.** Paths beginning with `docs/` or `skills/` are bundled with this skill
 > package and resolve relative to the **package (repository) root** — read them exactly as
 > written when working inside the repo. If your agent installs the package outside the working
 > directory and exposes its install root via a variable (e.g. Claude Code's
@@ -26,12 +26,50 @@ For general Swiss tech hiring conventions (language requirements, work permit ty
 
 Use the following sources in order of reliability:
 
-1. **Salarium** (`salarium.bfs.admin.ch`) — Swiss Federal Statistical Office calculator; filter by NOGA industry code, canton, and education level. This is the most authoritative public benchmark.
+1. **The two federal calculators**, queried together by `scripts/salary_benchmark.py` (see below): **Salarium** (<https://www.salarium.bfs.admin.ch/>, Federal Statistical Office, survey 2024) and the **national wage calculator** (<https://nlr.seco.admin.ch/lohnberechnung>, SECO, survey 2022). They are the most authoritative public benchmark.
 2. **jobs.ch salary guide** — crowdsourced, useful for recent market movement.
 3. **jobup.ch** — particularly strong for French-speaking Switzerland (Geneva, Vaud, Neuchâtel).
 4. **LinkedIn Switzerland salary insights** — useful for senior/specialist roles with limited Salarium data.
 
 When quoting a range, always state: gross annual CHF, canton, seniority level assumed, and source. A range of ±10–15% around the midpoint is typical for senior IC roles.
+
+#### Calculator values
+
+Each value moves the result, some by 20% or more, so none is guessed silently. Propose all values
+with a short reason and **get the user's confirmation before the first request**: age, gender and
+education leave the machine for the two federal sites. In an isolated context you cannot ask. If
+the dispatch prompt has no confirmed values, do not run the script; return your proposed values
+and mark the benchmark as pending.
+
+| Value | Source | Rule |
+|---|---|---|
+| `--canton` | posting | Where the work is done, not where the candidate lives. |
+| `--industry` | employer | NOGA division of the **employer's main activity**, not of the job: a data role at an insurer is 65, not 62. |
+| `--occupation` | job title | Look it up with `--find-occupation`. ICT professionals are 25, science and engineering 21. |
+| `--position` | posting | **Management duties, not the word "Senior".** No reports: 5. Supervises work: 4. Leads a team: 3. Heads a department: 2. |
+| `--education` | profile | Highest completed degree. |
+| `--age`, `--gender` | profile | Age from the date of birth. Gender only from the profile's Gender field; if it is missing or neither option fits, ask. Never infer it from a name or photo. |
+| `--hours` | posting | Full-time hours, also for part-time jobs; scale the result to the workload afterwards. |
+| `--years` | fixed | Years with **this** employer: 0 for a new job. |
+| `--employees`, `--bonus` | posting | Company size; `--bonus` only if the posting mentions one. |
+
+If two values are defensible, run both and report the spread.
+
+```bash
+python3 skills/resume-market-analysis/scripts/salary_benchmark.py --find-occupation "data engineer"
+python3 skills/resume-market-analysis/scripts/salary_benchmark.py --canton ZH --industry 62 \
+    --occupation 25 --position 5 --education 1 --age 40 --gender female --hours 40
+```
+
+#### Reading the result
+
+- Report both ranges side by side. When they differ clearly, say so; do not average it away.
+- They are two models on the same federal wage survey, not two independent sources. Live postings stay the cross-check.
+- The calculators do not know seniority without management duties. For a senior specialist, median to P75 is a reasonable reading; label it as judgment.
+- Salarium's permit field is fixed to Swiss, so a permit does not shift the benchmark.
+- Both cover the **private sector only**. For public employers use the published pay scale.
+- "No reliable data": try the closest occupation or industry, and say that you did.
+- "Request failed": give the user the link and the values to enter by hand.
 
 ### 2. Job Posting Keyword Extraction
 
@@ -91,7 +129,10 @@ The analysis returns a **compact summary** structured for direct reuse by the or
 ## Market Analysis — [Role Title] / [Region]
 
 ### Salary Range
-[Low]–[High] CHF gross/year (source: [Salarium/jobs.ch/etc.], canton: [X], seniority: [Y])
+Salarium [survey year]: [P25] / [median] / [P75] CHF gross/year
+SECO [survey year]: [P25] / [median] / [P75] CHF gross/year
+Values used: [as printed by the script]
+Postings and other sources: [Low]–[High] CHF gross/year (source, canton, seniority)
 Target ask: [specific figure with rationale]
 
 ### Required Keywords (prioritised)

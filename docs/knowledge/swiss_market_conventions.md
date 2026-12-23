@@ -128,8 +128,9 @@ This reference guide documents Swiss-specific resume expectations, cultural norm
 
 This file keeps no static salary table: unsourced figures go stale and would break the
 grounding rule this repo enforces everywhere else. Benchmarks come per application from
-`resume-market-analysis`, which uses the Federal Statistical Office calculator Salarium
-(https://www.salarium.bfs.admin.ch/) and live postings, and records its sources.
+`resume-market-analysis`, which queries the two federal calculators, Salarium
+(https://www.salarium.bfs.admin.ch/) and SECO's national wage calculator
+(https://nlr.seco.admin.ch/lohnberechnung), checks live postings, and records its sources.
 
 ## Education Presentation
 

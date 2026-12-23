@@ -119,7 +119,9 @@ The CV uses:
 
 ## Web Resources
 
-Statistical Salary Calculator: https://www.salarium.bfs.admin.ch/
+Salary calculators, queried by `skills/resume-market-analysis/scripts/salary_benchmark.py`:
+- Salarium (Federal Statistical Office): https://www.salarium.bfs.admin.ch/
+- National wage calculator (SECO): https://nlr.seco.admin.ch/lohnberechnung
 
 ### Job Search Portals
 See comprehensive list in `docs/JOB_AGENT_RESEARCH.md` (maintained via the `resume-market-analysis` skill)

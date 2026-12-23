@@ -20,6 +20,8 @@ The `PERSONAL_PROFILE.md` file is excluded from git to protect your privacy.
 - **LinkedIn**: linkedin.com/in/yourprofile
 - **GitHub**: github.com/yourusername
 - **Website**: yourwebsite.com (optional)
+- **Date of Birth**: DD.MM.YYYY (optional, common on Swiss CVs; also used for the salary benchmark)
+- **Gender**: male / female / other (optional; only for the salary benchmark, never on the CV)
 
 ## Professional Summary
 

@@ -55,6 +55,7 @@ and skills, and map them into the matching profile sections.
 - **Unclear or unexplained career progression** (gaps in dates, sideways moves, title jumps).
 - Missing **skills, certifications, languages** (with **CEFR** levels), publications, or projects.
 - Missing **Swiss-specific fields**: work authorization / permit, location, notice period.
+- Missing **date of birth or gender**: both optional, used for the salary benchmark. Ask, never infer.
 
 **4. Coach on goal-vs-reality.** Check the `## Career Goals` section. If **Core Drivers** are
 missing, thin, or phrased generically ("meaningful work", "interesting challenges"), run the
