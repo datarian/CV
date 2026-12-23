@@ -227,7 +227,7 @@ docs/style-guide/
 
 **Version 1.0 (2025-10-16):**
 - Initial comprehensive style guide creation
-- Based on Frontify application CV
+- Based on an existing application CV
 - Three-document PDF system established
 - Full design system documented
 

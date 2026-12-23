@@ -258,7 +258,7 @@ YYYY_MM_DD_company_role.tex
 YYYY_MM_DD_company_role.pdf
 ```
 
-Example: `2025_10_14_frontify_senior_llm_engineer.tex`
+Example: `2025_11_10_google_ml_engineer.tex`
 
 ---
 
