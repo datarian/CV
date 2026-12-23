@@ -32,6 +32,7 @@ The Personal Profile is a comprehensive markdown file containing all your profes
 - **GitHub**: github.com/username
 - **Website**: personalwebsite.com (optional)
 - **Date of Birth**: DD.MM.YYYY (Swiss format, optional but common)
+- **Gender**: male / female / other (optional; only for the salary benchmark, never on the CV)
 - **Nationality**: Swiss / EU / Other
 - **Work Authorization**: Swiss citizen / B permit / C permit / EU citizen - no permit required
 
