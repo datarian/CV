@@ -259,6 +259,9 @@ amounts). Enable it as a pre-commit hook once per clone:
 git config core.hooksPath .githooks
 ```
 
+The same hook runs `scripts/layout_lint.py`, which blocks a commit while files sit in the wrong
+place, such as a job posting outside its application folder.
+
 CI runs the generic detectors on every pull request. Public matches (a library author's email,
 say) go into `.privacy-allowlist`, or mark a single line with `privacy-lint: allow`.
 

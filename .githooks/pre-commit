@@ -1,4 +1,6 @@
 #!/bin/sh
-# Blocks commits that add personal data to tracked files (see scripts/privacy_lint.py).
+# Blocks commits that add personal data to tracked files (scripts/privacy_lint.py) or
+# leave files in the wrong place (scripts/layout_lint.py).
 # Enable once per clone: git config core.hooksPath .githooks
-exec python3 "$(git rev-parse --show-toplevel)/scripts/privacy_lint.py" --staged
+scripts="$(git rev-parse --show-toplevel)/scripts"
+python3 "$scripts/privacy_lint.py" --staged && python3 "$scripts/layout_lint.py"
