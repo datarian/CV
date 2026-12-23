@@ -322,7 +322,7 @@ Strategy:
 ```latex
 \moderncvstyle{fancy}  % Best ATS compatibility
 \moderncvcolor{blue}   % Or custom color
-\usepackage[scale=0.88]{geometry}  % Readable margins
+\usepackage[scale=0.9]{geometry}  % Readable margins
 \setlength{\hintscolumnwidth}{3.5cm}  % Narrow hints column
 ```
 

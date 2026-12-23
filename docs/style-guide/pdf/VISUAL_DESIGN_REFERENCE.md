@@ -41,7 +41,7 @@
 
 | Element | Spacing Value | Notes |
 |---------|---------------|-------|
-| Page Margins | 12% of page | `\geometry{scale=0.88}` |
+| Page Margins | 10% of page | `\geometry{scale=0.9}` |
 | Section Top Margin | 1.5-2em | Automatic in moderncv |
 | Section Bottom Margin | 0.5em | Automatic in moderncv |
 | Between CV Entries | 1em | Automatic in moderncv |
@@ -203,7 +203,7 @@ All icons: Light Blue (#39a7d0)
 \moderncvcolor{blue}
 
 % Geometry
-\geometry{scale=0.88}
+\geometry{scale=0.9}
 \setlength{\hintscolumnwidth}{3.5cm}
 \recomputelengths
 

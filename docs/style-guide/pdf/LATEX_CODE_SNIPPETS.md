@@ -32,7 +32,7 @@
 \usepackage{graphicx}
 \usepackage[a4paper]{geometry}
 \usepackage{rotating}
-\geometry{scale=0.88}
+\geometry{scale=0.9}
 \setlength{\hintscolumnwidth}{3.5cm}
 \recomputelengths
 
@@ -504,7 +504,7 @@ latexmk -xelatex -pvc CV_filename.tex
 ### Fix Spacing Issues
 ```latex
 % Recompute after geometry changes
-\geometry{scale=0.88}
+\geometry{scale=0.9}
 \setlength{\hintscolumnwidth}{3.5cm}
 \recomputelengths  % IMPORTANT
 ```

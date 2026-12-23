@@ -214,4 +214,4 @@ Before handing off the compiled PDF:
 - [ ] Output PDF in `resumes/compiled/` with timestamped name
 - [ ] Font sizes and weights match `CV_STYLE_GUIDE.md` Section 2
 - [ ] Colors match approved palette: `#39a7d0`, `#4D4D4D`, `#000000` (Section 3)
-- [ ] Layout uses `scale=0.88`, `hintscolumnwidth=3.5cm` (Section 4)
+- [ ] Layout uses `scale=0.9`, `hintscolumnwidth=3.5cm` (Section 4)
