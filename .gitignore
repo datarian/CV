@@ -57,9 +57,6 @@ resumes/templates/CV_portrait_casual.jpg
 # Development tools
 .worktrees/
 
-# Former web builder (removed from the repo; may still exist locally)
-resumes/web-builder/
-
 # Temporary deployment directories
 /tmp/cv-pages-*
 
