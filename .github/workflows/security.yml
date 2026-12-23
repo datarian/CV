@@ -28,42 +28,10 @@ jobs:
           GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
 
   # ──────────────────────────────────────────────────────────────
-  # 2. npm dependency audit (web-builder)
-  # ──────────────────────────────────────────────────────────────
-  npm-audit:
-    name: npm Dependency Audit
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Check if web-builder exists
-        id: check-webbuilder
-        run: |
-          if [ -f "resumes/web-builder/package.json" ]; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-            echo "::notice::resumes/web-builder/package.json not found — skipping npm audit"
-          fi
-      - uses: actions/setup-node@v4
-        if: steps.check-webbuilder.outputs.exists == 'true'
-        with:
-          node-version: '20'
-          cache: npm
-          cache-dependency-path: resumes/web-builder/package-lock.json
-      - name: Install dependencies
-        if: steps.check-webbuilder.outputs.exists == 'true'
-        working-directory: resumes/web-builder
-        run: npm ci
-      - name: Audit for vulnerabilities (moderate+)
-        if: steps.check-webbuilder.outputs.exists == 'true'
-        working-directory: resumes/web-builder
-        run: npm audit --audit-level=moderate
-
-  # ──────────────────────────────────────────────────────────────
-  # 3. SAST — TypeScript/React + OWASP LLM Top 10 (Semgrep)
+  # 2. SAST — OWASP LLM Top 10 (Semgrep)
   # ──────────────────────────────────────────────────────────────
   semgrep:
-    name: "SAST: Semgrep (TypeScript + OWASP LLM Top 10)"
+    name: "SAST: Semgrep (OWASP LLM Top 10)"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -74,25 +42,6 @@ jobs:
 
       - name: Install Semgrep
         run: pip install semgrep
-
-      # --- TypeScript / React (standard auto rules) ---
-      - name: Semgrep – TypeScript/React auto rules
-        if: ${{ hashFiles('resumes/web-builder/src/**') != '' }}
-        # Exit 0 so we always upload SARIF; pipeline gating is done via SARIF review
-        run: |
-          semgrep scan \
-            --config auto \
-            --include "*.ts" --include "*.tsx" --include "*.js" \
-            --sarif --output semgrep-ts.sarif \
-            resumes/web-builder/src
-        continue-on-error: true
-
-      - name: Upload TypeScript SARIF
-        if: always() && hashFiles('semgrep-ts.sarif') != ''
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: semgrep-ts.sarif
-          category: semgrep-typescript
 
       # --- OWASP LLM Top 10 custom rules (whole repo) ---
       - name: Semgrep – OWASP LLM Top 10 custom rules
@@ -112,7 +61,7 @@ jobs:
           category: semgrep-llm-owasp
 
   # ──────────────────────────────────────────────────────────────
-  # 4. LaTeX injection check
+  # 3. LaTeX injection check
   #    \write18 / --shell-escape enables arbitrary OS command execution
   #    from within a .tex file — a real risk if resume content is
   #    ever rendered from untrusted input.
@@ -151,7 +100,7 @@ jobs:
           exit $FAIL
 
   # ──────────────────────────────────────────────────────────────
-  # 5. Personal data leak check
+  # 4. Personal data leak check
   #    PERSONAL_PROFILE.md and MISSING_INFORMATION.md are gitignored
   #    on purpose. This job fails if either file (or any .backup.)
   #    is accidentally tracked, preventing personal data from being

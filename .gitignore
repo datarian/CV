@@ -54,9 +54,6 @@ CV_en_Florian_Hochstrasser.tex
 # Development tools
 .worktrees/
 
-# Former web builder (removed from the repo; may still exist locally)
-resumes/web-builder/
-
 # Temporary deployment directories
 /tmp/cv-pages-*
 
