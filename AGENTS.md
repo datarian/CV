@@ -51,7 +51,7 @@ across Claude Code, Gemini CLI, Cursor, and Pi.
   short context it injects (instead of this maintainer file); skills from `skills/`.
 - `package.json` - Pi package manifest (`pi.skills: ["./skills"]`).
   Its `files` allowlist is the ONLY thing standing between `npm publish` and private local
-  files (profile, portrait photo in `resumes/templates/`, `.claude/settings.local.json`,
+  files (profile, portrait photos in `resources/`, `.claude/settings.local.json`,
   worktrees). Keep entries narrow (no bare `docs/` or `resumes/`), and check
   `npm pack --dry-run` lists only git-tracked files before every publish.
 - `docs/PERSONAL_PROFILE.md` - **Primary data source** (private, gitignored). Built and
@@ -62,9 +62,12 @@ across Claude Code, Gemini CLI, Cursor, and Pi.
 - `docs/style-guide/` - Design specifications (`pdf/`).
 - `resumes/templates/CV_template.tex` - Universal moderncv template for all role types.
 - `resumes/customized/{id}/` - Per-application working files (private, gitignored):
-  `resume_content.md`, the `.tex`, the compiled PDF, and `..._application_strategy.md`.
+  the job posting (`posting.pdf` or `posting.md`), `company_analysis.md`, `resume_content.md`, the
+  `.tex`, the compiled PDF, and `..._application_strategy.md`.
 - `resumes/compiled/` - Final timestamped PDF outputs (private, gitignored).
-- `resources/` - Portrait photos (private, gitignored).
+- `resources/` - Portrait photos (private, gitignored). The only copy: `.tex` files point here.
+- `docs/sources/` - Private source material: references, diplomas, reviews (gitignored).
+- `docs/superpowers/` - Plans and specs (`plans/`, `specs/`; private, gitignored).
 
 ## Rendering
 
@@ -141,7 +144,7 @@ find . -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.out' -o -name '
 
 ### Directory Organization
 - **Keep clean**: Remove duplicate or outdated files promptly
-- **Naming convention**: Use timestamps for compiled PDFs: `YYYY_MM_DD_HH_MM_role_CV_lang.pdf`
+- **Naming convention**: Use timestamps for compiled PDFs: `YYYY_MM_DD_HH_MM_{company}_{role}_CV_{lang}.pdf` (`cover_letter` instead of `CV` for letters)
 - **Version control**: Track significant template changes and customizations
 
 

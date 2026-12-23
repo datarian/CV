@@ -81,7 +81,7 @@ After extracting keywords and benchmarking salary, synthesise:
 
 ## Information Sources to Check First
 
-Before performing live web research, check `docs/JOB_AGENT_RESEARCH.md` for existing research on the same or adjacent roles. Extend that file with any new findings after completing an analysis.
+Before performing live web research, check `docs/JOB_AGENT_RESEARCH.md` for existing research on the same or adjacent roles. Extend that file with any new findings after completing an analysis. An in-depth analysis of a company the user is applying to goes into that application's folder instead: `resumes/customized/{id}/company_analysis.md`.
 
 ## Output
 

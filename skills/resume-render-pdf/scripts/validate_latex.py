@@ -14,7 +14,7 @@ Usage:
     ./validate_latex.py <path-to-tex-file>
 
 Example:
-    ./validate_latex.py resumes/customized/2025_11_10_company_role.tex
+    ./validate_latex.py resumes/customized/2025_11_10_company_role/2025_11_10_company_role.tex
 """
 
 import argparse
