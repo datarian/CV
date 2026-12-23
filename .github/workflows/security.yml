@@ -139,8 +139,11 @@ jobs:
           exit $FAIL
 
       # Content scan: generic detectors only (CI has no PERSONAL_PROFILE.md).
-      - name: Privacy linter self-test
-        run: python3 -m unittest discover -s tests -p 'test_privacy_lint.py'
+      - name: Script tests
+        run: python3 -m unittest discover -s tests
 
       - name: Scan tracked files for personal data
         run: python3 scripts/privacy_lint.py
+
+      - name: Check file locations
+        run: python3 scripts/layout_lint.py

@@ -109,6 +109,10 @@ The CV uses:
 - Personal data in tracked files is blocked by `scripts/privacy_lint.py`: a pre-commit hook
   (`git config core.hooksPath .githooks`, once per clone) with rules built from the local profile,
   plus generic detectors in CI. Never weaken a finding by adding private data to `.privacy-allowlist`.
+- File locations are enforced by `scripts/layout_lint.py` in the same hook and in CI: no unknown
+  entries at the top level, in `docs/` or in `resumes/`, private folders fully gitignored, resume
+  folders and PDFs named by pattern, and no dead repository paths in tracked files. Move a
+  misplaced file to its home; extend `ALLOWED` only for a deliberate new location.
 - Primary data source is `docs/PERSONAL_PROFILE.md` - the comprehensive profile all resumes draw from
 - If information is missing, check `docs/MISSING_INFORMATION.md` (the profile coach's gap ledger), then ask the user
 - All resume generation should reference `docs/PERSONAL_PROFILE.md` for consistency and completeness
