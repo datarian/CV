@@ -56,7 +56,7 @@ docs/style-guide/
 │   ├── CV_STYLE_GUIDE.md        ← Comprehensive (21KB, 18 sections)
 │   ├── VISUAL_DESIGN_REFERENCE.md ← Quick reference (8KB, cheat sheet)
 │   ├── LATEX_CODE_SNIPPETS.md   ← Code library (17KB, templates)
-│   └── MODERNCV_REFERENCE.md    ← LaTeX package reference (10KB)
+│   └── MODERNCV_REFERENCE.md    ← LaTeX commands, rules, troubleshooting
 │
 └── archive/                     ← Historical documents (reference only)
     ├── ANALYSIS_SUMMARY.md      ← 2025-10-16 design analysis

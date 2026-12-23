@@ -1,386 +1,108 @@
-# ModernCV LaTeX Package Documentation
+# moderncv Technical Reference
 
-## Overview
+Commands, rules and troubleshooting for the `moderncv` class. `resumes/templates/CV_template.tex`
+is the source of truth for the preamble; design values (fonts, colours, margins) are in
+[CV_STYLE_GUIDE.md](CV_STYLE_GUIDE.md) and copy-paste blocks in
+[LATEX_CODE_SNIPPETS.md](LATEX_CODE_SNIPPETS.md).
 
-ModernCV is a modern curriculum vitae class for LaTeX that provides a documentclass for typesetting curricula vitae in various styles. It aims to be both straightforward to use and customizable, offering ready-made styles and extensive customization options.
+## Rules for this repository
 
-**Current Version**: 2.4.1+ (actively maintained)  
-**Author**: Xavier Danaux (xdanaux@gmail.com)  
-**License**: LaTeX Project Public License, version 1.3c  
-**Last Updated**: July 2024
+1. **Style `fancy`, always.** `casual` breaks multi-page CVs with "Unbalanced output routine"
+   errors. Never use `casual`, `classic`, `banking`, `oldstyle` or `contemporary`.
+2. **`\cventry` takes exactly 6 arguments.** The 5th (grade) stays, even when empty:
+   ```latex
+   \cventry{dates}{title}{company}{location}{}{description}
+   ```
+3. **Compile with XeLaTeX, never pdflatex.** Use the scripts, which also clean up:
+   ```bash
+   python3 skills/resume-render-pdf/scripts/validate_latex.py <file>.tex
+   bash skills/resume-render-pdf/scripts/compile_resume.sh <file>.tex
+   ```
 
-## Key Features and Capabilities
+## Preamble
 
-- **Multiple predefined styles**: 5 ready-made CV styles
-- **Customizable colors**: 8+ predefined color schemes with custom color support
-- **Flexible command structure**: Most commands have optional arguments
-- **Icon support**: Multiple icon sets (FontAwesome, Letters, Marvosym)
-- **Multi-format output**: Supports DVI, PS, and PDF compilation
-- **Timeline support**: Integration with moderntimeline package
-- **Multilingual support**: Compatible with babel package
+Order matters: class, style, colour, other packages, then lengths and colour overrides.
 
-## Document Class Declaration
-
-```latex
-\documentclass[<options>]{moderncv}
-```
-
-### Available Options
-
-**Paper Sizes**: `a4paper` (default), `a5paper`, `b5paper`, `letterpaper`, `legalpaper`, `executivepaper`
-
-**Font Sizes**: `10pt`, `11pt` (default), `12pt`
-
-**Special Options**:
-- `sans` - Use sans serif fonts
-- `roman` - Use roman fonts
-- `nolmodern` - Disable Latin Modern fonts
-- `nocolor` - Disable colors
-- `draft` - Draft mode
-- `final` - Final mode (default)
-
-**Example**:
 ```latex
 \documentclass[10pt,a4paper,sans]{moderncv}
+\moderncvstyle{fancy}
+\moderncvcolor{black}
+
+\usepackage[english]{babel}       % ngerman for German CVs
+\usepackage[a4paper]{geometry}
+\setlength{\hintscolumnwidth}{3.5cm}
+\recomputelengths                 % after every change to a length
+
+\definecolor{color1}{HTML}{39a7d0}
+\colorlet{sectioncolor}{color1}   % the style copied the old colour, so link it again
 ```
 
-## Available Styles and Themes
+- **Class options:** `10pt`, `11pt`, `12pt`; `a4paper`; `sans` or `roman`; `draft` marks overfull lines.
+- **Colour schemes:** `black`, `blue`, `burgundy`, `cerulean`, `green`, `grey`, `orange`, `purple`, `red`.
+- **Encoding:** XeLaTeX reads UTF-8 directly. Do not load `inputenc` or `fontenc`.
+- **Icons:** moderncv loads FontAwesome itself (`\faPhone`, `\faGithub`, `\faGlobe`, ...).
+- The template patches the column type and `\cventry`; its comments explain why. Keep them.
 
-### Predefined Styles
-Set with `\moderncvstyle{<style>}`:
+## Commands
 
-1. **casual** (default) - Modern, clean look with colored accents
-2. **classic** - Traditional academic CV style
-3. **banking** - Professional, conservative appearance
-4. **oldstyle** - Vintage-inspired design
-5. **fancy** - More decorative, artistic style
-
-### Color Schemes
-Set with `\moderncvcolor{<color>}`:
-
-- **blue** (default) - Professional blue accents
-- **black** - Monochromatic, high contrast
-- **burgundy** - Deep red, sophisticated
-- **green** - Nature-inspired, calming
-- **grey** - Neutral, minimalist
-- **orange** - Vibrant, energetic
-- **purple** - Creative, unique
-- **red** - Bold, attention-grabbing
-
-### Custom Colors
-```latex
-\definecolor{color0}{rgb}{0,0,0}      % Main text color
-\definecolor{color1}{HTML}{39a7d0}    % Accent color
-\definecolor{color2}{rgb}{0.3,0.3,0.3} % Secondary text
-```
-
-## Essential Commands and Usage
-
-### Personal Information Commands
+### Personal information
 
 ```latex
-% Required personal information
-\firstname{John}
+\firstname{Jane}
 \familyname{Doe}
-\title{Curriculum Vitae}                    % Optional
-\address{Street}{City}{Country}             % Optional
-\mobile{+1 234 567 890}                     % Optional
-\phone{+1 234 567 890}                      % Optional
-\fax{+1 234 567 890}                        % Optional
-\email{john.doe@example.com}                % Optional
-\homepage{www.johndoe.com}                  % Optional
-\social[linkedin]{john.doe}                 % Optional
-\social[twitter]{@johndoe}                  % Optional
-\social[github]{johndoe}                    % Optional
-\extrainfo{Additional information}          % Optional
-\photo[64pt][0.4pt]{picture}               % Optional
-\quote{Some quote}                          % Optional
+\title{Job Title}
+\address{Street 1}{8000 Zurich}
+\phone[mobile]{+41 XX XXX XX XX}
+\email{jane.doe@example.com}
+\homepage{www.example.com}
+\social[linkedin]{username}
+\social[github]{username}
+\extrainfo{Extra line}
+\photo[64pt][0.4pt]{../../../resources/photo.jpg}
 ```
 
-### CV Content Commands
+### Content
 
-#### Main Entry Command
 ```latex
-\cventry{year--year}{Job title}{Employer}{City}{}{Description}
-\cventry{year--year}{Degree}{Institution}{City}{\textit{Grade}}{Description}
-```
-
-#### List Commands
-```latex
-\cvitem{category}{Text}
-\cvdoubleitem{category1}{text1}{category2}{text2}
-\cvlistitem{Point 1}
-\cvlistdoubleitem{Point 1}{Point 2}
-```
-
-#### Specialized Commands
-```latex
-\cvcomputer{category}{programs}{category}{programs}
-\cvlanguage{Language}{Level}{Comment}
-```
-
-#### Section Commands
-```latex
-\section{Education}
+\makecvtitle                                    % first line after \begin{document}
 \section{Experience}
-\section{Skills}
-\subsection{Subcategory}
-\closesection{}          % Needed for proper spacing
+\cventry{2020--present}{Title}{Company}{City}{}{Description}
+\cvitem{Category}{Text}
+\cvdoubleitem{Category 1}{Text 1}{Category 2}{Text 2}
+\cvlistitem{Bullet}
+\cvlistdoubleitem{Bullet 1}{Bullet 2}
+\cvlanguage{German}{C2}{Comment}
 ```
 
-## Timeline Functionality (moderntimeline)
+### Page breaks
 
-The `moderntimeline` package provides timeline visualization for CV entries.
+`\newpage` forces a break. To keep a heading with its first entry, put `\nopagebreak` between them.
 
-### Setup
+### Timeline bars (optional)
+
+`moderntimeline` draws a bar in the date column. The template does not load it.
+
 ```latex
-\usepackage[firstyear=2001,lastyear=2019]{moderntimeline}
-\tlenablemonths          % Enable monthly precision
-\tlwidth{0.5em}         % Set timeline width
+\usepackage[firstyear=2015,lastyear=2026]{moderntimeline}
+\tlcventry{2020}{0}{Title}{Company}{City}{}{Description}          % end year 0 = present
+\tllabelcventry{2016}{2020}{2016--2020}{Title}{Company}{City}{}{Description}
 ```
 
-### Timeline Commands
-```latex
-\tllabelcventry{start_year}{end_year}{start_month}{end_month}{position}{employer}{city}{country}{description}
-\tlcventry{start_year}{end_year}{position}{employer}{city}{country}{description}
-```
+## Troubleshooting
 
-### Timeline Customization
-```latex
-\tltextstart[north]{\scriptsize}  % Start label formatting
-\tltextend[south]{\scriptsize}    % End label formatting
-```
+| Symptom | Cause and fix |
+|---|---|
+| `Unbalanced output routine` | Style is `casual`. Switch to `fancy`. |
+| `Argument of \cventry has an extra }`, or text swallowed into the entry | An argument is missing. Add the empty 5th one. |
+| `The fontspec package requires either XeTeX or LuaTeX` | Compiled with pdflatex. Use XeLaTeX. |
+| `Font ... not found` | The font is not installed. Check with `fc-list`, install it, or drop the font line. |
+| `Unable to load picture` | `\photo` is relative to the `.tex` file's folder: `../../../resources/<file>`. |
+| `Overfull \hbox` | Text is too wide. Shorten it, widen `\hintscolumnwidth`, or add `\hyphenation{...}`. |
+| New column width has no effect | Call `\recomputelengths` after changing it. |
+| Section headings keep the old colour | Add `\colorlet{sectioncolor}{color1}` after redefining `color1`. |
+| Compilation hangs | Delete the auxiliary files and recompile; then look for a package conflict. |
 
-## Font Handling and Requirements
+Package version and updates: `tlmgr info moderncv`, `tlmgr update moderncv`.
 
-### Engine Requirements
-ModernCV works best with:
-- **XeLaTeX** (recommended for custom fonts)
-- **LuaLaTeX** (recommended for custom fonts)
-- **pdfLaTeX** (limited font support)
-
-### Font Configuration
-```latex
-% With XeLaTeX/LuaLaTeX
-\usepackage{fontspec}
-\setmainfont{Roboto}
-\setsansfont{Lato}
-\setmonofont{Roboto Mono}
-
-% With pdfLaTeX
-\usepackage[sfdefault]{roboto}
-\usepackage[T1]{fontenc}
-```
-
-### Icon Fonts
-ModernCV automatically loads FontAwesome icons:
-```latex
-\faPhone, \faEnvelope, \faLinkedin, \faGithub, etc.
-```
-
-## Repository-Specific Requirements
-
-### **REQUIRED**: Always Use Fancy Style for Multi-Page CVs
-For all CVs in this repository, **ALWAYS** use the `fancy` style:
-```latex
-\moderncvstyle{fancy}  % REQUIRED for multi-page CVs - handles page breaks properly
-```
-
-**Why `fancy` instead of `casual`?**
-- The `casual` style has fundamental issues with multi-page documents causing "Unbalanced output routine" errors
-- The `fancy` style properly handles multi-page layouts while maintaining a modern, professional appearance
-- Both styles have similar visual appeal but `fancy` is more robust for longer CVs
-
-### Multi-Page CV Best Practices
-```latex
-% Document structure for multi-page CVs
-\documentclass[10pt,a4paper,sans]{moderncv}
-\moderncvstyle{fancy}  % Use fancy for multi-page support
-\moderncvcolor{black}  % Or your preferred color
-
-% Use \newpage for explicit page breaks
-\section{Experience}
-% ... content fills page 1 ...
-
-\newpage  % Explicit page break to page 2
-
-\section{Education}
-% ... rest of content ...
-```
-
-### Important Notes
-- Always ensure `\cventry` has exactly 6 arguments: `\cventry{dates}{title}{company}{location}{}{description}`
-- The 5th argument (typically grade/italic text) must be present even if empty `{}`
-- Test compilation after any structural changes
-
-## Common Troubleshooting Issues
-
-### Compilation Errors
-
-1. **Font Not Found**
-   ```
-   Solution: Install required fonts or use engine-compatible alternatives
-   XeLaTeX: fc-list | grep "Font Name"
-   ```
-
-2. **Package Conflicts**
-   ```latex
-   % Load moderncv early to avoid conflicts
-   \documentclass{moderncv}
-   % Other packages after
-   ```
-
-3. **Timeline Issues**
-   ```latex
-   % Ensure moderntimeline is compatible with moderncv version
-   \usepackage[firstyear=YYYY,lastyear=YYYY]{moderntimeline}
-   ```
-
-4. **Encoding Issues**
-   ```latex
-   % For XeLaTeX/LuaLaTeX
-   % !TEX encoding = UTF-8 Unicode
-   
-   % For pdfLaTeX
-   \usepackage[utf8]{inputenc}
-   ```
-
-### Layout Issues
-
-1. **Column Width Adjustment**
-   ```latex
-   \setlength{\hintscolumnwidth}{1.7cm}
-   \recomputelengths  % Always call after width changes
-   ```
-
-2. **Page Geometry**
-   ```latex
-   \usepackage[a4paper]{geometry}
-   \geometry{scale=0.9}  % Adjust margins
-   ```
-
-## Best Practices for CV Creation
-
-### Structure Organization
-1. Use clear section headers (`\section{Experience}`)
-2. Order sections logically (contact → summary → experience → education → skills)
-3. Use consistent date formatting
-4. Keep descriptions concise and action-oriented
-
-### Visual Design
-1. Choose appropriate style for target industry
-2. Use consistent color scheme throughout
-3. Balance text density with white space
-4. Ensure readability across different viewing contexts
-
-### Content Guidelines
-1. Use `\cventry` for major experiences/education
-2. Use `\cvitem` for skills and additional information
-3. Leverage timeline features for career progression
-4. Include relevant icons for contact information
-
-### Technical Considerations
-1. Always use `\recomputelengths` after geometry changes
-2. Test compilation with target LaTeX engine
-3. Verify font availability on target systems
-4. Use consistent encoding declarations
-
-## Multilingual Support
-
-### Basic Setup
-```latex
-\usepackage[english,german]{babel}  % Last language is default
-\selectlanguage{english}            % Switch languages
-```
-
-### Language-Specific Formatting
-```latex
-% Date formatting per language
-\usepackage[style=iso]{datetime2}
-\DTMsetdatestyle{iso}
-```
-
-### Multiple CV Versions
-```latex
-% Separate files for different languages
-% CV_en_Name.tex (English)
-% CV_de_Name.tex (German)
-```
-
-## Compatibility Requirements
-
-### Minimum Requirements
-- LaTeX distribution (TeX Live 2018+, MiKTeX 2.9+)
-- Required packages: `ifthen`, `ifpdf`, `color`, `url`, `hyperref`, `longtable`, `graphicx`, `fancyhdr`
-
-### Recommended Setup
-- **Engine**: XeLaTeX or LuaLaTeX for best font support
-- **Fonts**: Roboto family, FontAwesome
-- **Additional packages**: `fontspec`, `babel`, `geometry`, `datetime2`
-
-### Package Loading Order
-```latex
-\documentclass{moderncv}
-\moderncvstyle{casual}
-\moderncvcolor{blue}
-% Core packages
-\usepackage{fontspec}     % XeLaTeX/LuaLaTeX only
-\usepackage[english]{babel}
-\usepackage{geometry}
-% Additional packages
-\usepackage{moderntimeline}  % If using timeline
-% Custom definitions
-```
-
-## Advanced Customization
-
-### Custom Commands
-```latex
-\newcommand{\technology}[1]{%
-  \strut\raisebox{1.45pt}{\textcolor{color1}{\faCog}} #1%
-}
-```
-
-### Custom Sections
-```latex
-\newcommand{\cvsection}[1]{%
-  \section{#1}
-  \vspace{-0.5em}
-}
-```
-
-### Custom Styling
-```latex
-\renewcommand{\labelitemi}{\textcolor{color1}{\textbullet}}
-```
-
-## Quick Reference
-
-### Essential Commands Summary
-- `\firstname{}`, `\familyname{}` - Personal info
-- `\cventry{}{}{}{}{}{}`- Main entries
-- `\cvitem{}{}` - Simple items
-- `\cvlanguage{}{}{}` - Language skills
-- `\section{}` - Section headers
-- `\recomputelengths` - Recalculate after changes
-
-### Common Patterns
-```latex
-% Header
-\firstname{John}
-\familyname{Doe}
-\mobile{+1 234 567 890}
-\email{john.doe@example.com}
-
-% Experience
-\section{Experience}
-\cventry{2020--2024}{Senior Data Scientist}{Company}{City}{}
-{Description of role and achievements}
-
-% Education
-\section{Education}
-\cventry{2016--2018}{Master's Degree}{University}{City}{}
-{Thesis: "Title"}
-```
-
-This documentation serves as a comprehensive reference for working with moderncv. For the most current examples and updates, consult the official GitHub repository at https://github.com/xdanaux/moderncv.
+Sources: <https://github.com/moderncv/moderncv>, <https://ctan.org/pkg/moderncv>,
+<https://ctan.org/pkg/moderntimeline>

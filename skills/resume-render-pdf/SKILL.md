@@ -32,7 +32,7 @@ These rules are MANDATORY — never deviate from them:
 
 | Document | Purpose |
 |---|---|
-| `skills/resume-render-pdf/references/moderncv_technical_guide.md` | Technical reference for all moderncv commands, troubleshooting, and package compatibility — **consult first for any LaTeX question** |
+| `docs/style-guide/pdf/MODERNCV_REFERENCE.md` | Technical reference for all moderncv commands, troubleshooting, and package compatibility — **consult first for any LaTeX question** |
 | `docs/style-guide/pdf/CV_STYLE_GUIDE.md` | Full design specification: typography, colors, layout, margins |
 | `docs/style-guide/pdf/VISUAL_DESIGN_REFERENCE.md` | One-page quick-reference checklist for compliance checks |
 | `docs/style-guide/pdf/LATEX_CODE_SNIPPETS.md` | Copy-paste boilerplate, section templates, experience entry templates |
@@ -144,7 +144,7 @@ one-word last lines, entry headings not stranding a single word, section heading
 | Missing `fontawesome` icons | Package not installed | Use `tlmgr install fontawesome` or omit icon |
 | `Missing } inserted` in an entry | `\\` inside a `\cventry`/`\cvitem` text ends the table row | Use `\newline` for line breaks inside entries |
 
-For detailed troubleshooting, see `skills/resume-render-pdf/references/moderncv_technical_guide.md`.
+For detailed troubleshooting, see `docs/style-guide/pdf/MODERNCV_REFERENCE.md`.
 
 ## Layout Pitfalls (moderncv fancy)
 
