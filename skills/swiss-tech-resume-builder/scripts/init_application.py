@@ -10,7 +10,7 @@ Usage:
 
 Example:
     ./init_application.py --company google --role ml_engineer
-    ./init_application.py --company frontify --role senior_llm_engineer --date 2025_11_10
+    ./init_application.py --company google --role ml_engineer --date 2025_11_10
 
 Output:
     Creates files in resumes/customized/:
