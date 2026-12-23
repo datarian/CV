@@ -137,7 +137,7 @@ This document establishes **format-agnostic** design principles and brand standa
 **Principle:** Generous margins improve readability and prevent claustrophobia
 
 **PDF:**
-- 12% page margins (88% content scale)
+- 10% page margins (90% content scale)
 - Two-column layout: 3.5cm left column, remainder for content
 
 

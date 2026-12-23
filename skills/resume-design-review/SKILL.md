@@ -57,7 +57,7 @@ Approved palette (from CV_STYLE_GUIDE.md Section 3): `#39a7d0` (light blue), `#4
 
 ### Layout & Whitespace Balance
 
-Per CV_STYLE_GUIDE.md Section 4 (`scale=0.88`, `hintscolumnwidth=3.5cm`):
+Per CV_STYLE_GUIDE.md Section 4 (`scale=0.9`, `hintscolumnwidth=3.5cm`):
 
 - Two-column structure is intact; hints column width consistent throughout
 - Margins visually balanced — neither cramped nor wasteful

@@ -102,7 +102,7 @@ color2 (Dark Grey):    RGB(77, 77, 77)    | #4D4D4D
 
 ```latex
 \usepackage[a4paper]{geometry}
-\geometry{scale=0.88}  % 88% of page used, 12% margins
+\geometry{scale=0.9}  % 90% of page used, 10% margins
 ```
 
 **Effective Margins:**
@@ -372,7 +372,7 @@ Computational statistics, probabilistic algorithms, Bayesian methods}
 ### 8.3 White Space Management
 
 **Guidelines:**
-- Generous margins (12% of page)
+- Generous margins (10% of page)
 - Breathing room between sections
 - No cramped text
 - Balance density with readability
@@ -399,7 +399,7 @@ Computational statistics, probabilistic algorithms, Bayesian methods}
 ### 9.2 Geometry Settings
 
 ```latex
-\geometry{scale=0.88}
+\geometry{scale=0.9}
 \setlength{\hintscolumnwidth}{3.5cm}
 \recomputelengths
 ```
@@ -571,7 +571,7 @@ Java/Spring (2 years)
 - **Solution:** Verify `\sectionfont` definition and recompute lengths
 
 **Problem:** Content overflowing margins
-- **Solution:** Adjust `\geometry{scale=0.88}` value (lower = more margin)
+- **Solution:** Adjust `\geometry{scale=0.9}` value (lower = more margin)
 
 **Problem:** Hints column too wide/narrow
 - **Solution:** Adjust `\setlength{\hintscolumnwidth}{3.5cm}` and `\recomputelengths`
@@ -705,7 +705,7 @@ YYYY_MM_DD_company_role.pdf
 \usepackage[a4paper]{geometry}
 \usepackage{rotating}
 
-\geometry{scale=0.88}
+\geometry{scale=0.9}
 \setlength{\hintscolumnwidth}{3.5cm}
 \recomputelengths
 

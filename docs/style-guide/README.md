@@ -103,7 +103,7 @@ docs/style-guide/
 - Body: 11pt Regular Black
 
 **Layout:**
-- Margins: 12% (scale=0.88)
+- Margins: 10% (scale=0.9)
 - Hints Column: 3.5cm
 - Page Count: 2-3 pages
 
@@ -111,7 +111,7 @@ docs/style-guide/
 ```latex
 \documentclass[11pt,a4paper,sans]{moderncv}
 \moderncvstyle{fancy}  % MANDATORY
-\geometry{scale=0.88}
+\geometry{scale=0.9}
 \setlength{\hintscolumnwidth}{3.5cm}
 ```
 
